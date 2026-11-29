@@ -15,7 +15,6 @@ import {
   Plus,
   Printer,
   Search,
-  Sparkles,
   Trash2,
   UserCheck,
   Users,
@@ -252,10 +251,6 @@ export function DatesheetView() {
           {/* Header Banner */}
           <div className="datesheet-hero hec-hero">
             <div className="datesheet-hero-head">
-              <div className="datesheet-badge hec-badge">
-                <Sparkles size={16} aria-hidden />
-                <span>HEC Undergraduate Competency Test (UCT) Preparation</span>
-              </div>
               <h1 className="page-title">HEC Competency Test</h1>
               <p className="quiet">
                 Weekly mock examinations to prepare undergraduate students for the HEC Competency Test.
