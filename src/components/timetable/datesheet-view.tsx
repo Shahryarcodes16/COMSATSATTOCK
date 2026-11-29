@@ -50,7 +50,7 @@ export function DatesheetView() {
   );
 
   // HEC Schedule Filters
-  const [hecTypeFilter, setHecTypeFilter] = useState<"all" | "Test" | "Lab">("all");
+  const [hecBatchFilter, setHecBatchFilter] = useState<"all" | "CS-7" | "AI-7" | "SE-7">("all");
   const [hecVenueFilter, setHecVenueFilter] = useState<string>("all");
   const [hecInstructorFilter, setHecInstructorFilter] = useState<string>("all");
   const [hecSearch, setHecSearch] = useState<string>("");
@@ -63,23 +63,36 @@ export function DatesheetView() {
   const displayedHecSessions = useMemo(() => {
     const needle = hecSearch.trim().toLowerCase();
     return HEC_SCHEDULE.sessions.filter((session) => {
-      if (hecTypeFilter !== "all" && session.type !== hecTypeFilter) return false;
+      if (hecBatchFilter !== "all" && session.targetBatch !== hecBatchFilter) return false;
       if (hecVenueFilter !== "all" && session.venue !== hecVenueFilter) return false;
       if (hecInstructorFilter !== "all" && session.instructor !== hecInstructorFilter) return false;
       if (needle) {
+        const matchBatch = session.targetBatch.toLowerCase().includes(needle);
+        const matchFull = (session.batchFull || "").toLowerCase().includes(needle);
+        const matchAliases = (session.batchAliases || []).some((a) => a.toLowerCase().includes(needle));
         const matchDate = session.date.includes(needle);
         const matchDay = session.day.toLowerCase().includes(needle);
         const matchTitle = session.title.toLowerCase().includes(needle);
         const matchInst = session.instructor.toLowerCase().includes(needle);
         const matchVenue = session.venue.toLowerCase().includes(needle);
         const matchDesc = session.description.toLowerCase().includes(needle);
-        if (!matchDate && !matchDay && !matchTitle && !matchInst && !matchVenue && !matchDesc) {
+        if (
+          !matchBatch &&
+          !matchFull &&
+          !matchAliases &&
+          !matchDate &&
+          !matchDay &&
+          !matchTitle &&
+          !matchInst &&
+          !matchVenue &&
+          !matchDesc
+        ) {
           return false;
         }
       }
       return true;
     });
-  }, [hecTypeFilter, hecVenueFilter, hecInstructorFilter, hecSearch]);
+  }, [hecBatchFilter, hecVenueFilter, hecInstructorFilter, hecSearch]);
 
   // Sync repeater course IDs to storage
   const handleAddRepeaterCourse = (examId: number) => {
@@ -255,9 +268,9 @@ export function DatesheetView() {
 
             {/* Weekly Structure Overview */}
             <div className="hec-weekly-schedule-grid">
-              <div className="hec-schedule-rule-card test-rule">
+              <div className="hec-schedule-rule-card test-rule batch-cs7">
                 <div className="hec-rule-header">
-                  <span className="hec-type-pill test">📝 Mock Test</span>
+                  <span className="hec-type-pill test">📝 Test · CS-7</span>
                   <span className="hec-rule-day">Every Tuesday</span>
                 </div>
                 <div className="hec-rule-time">
@@ -265,6 +278,10 @@ export function DatesheetView() {
                   <b>10:00 AM – 11:30 AM</b>
                 </div>
                 <div className="hec-rule-meta">
+                  <div className="hec-rule-line">
+                    <Users size={14} aria-hidden />
+                    <span><b>Batch:</b> CS-7 (BS Computer Science)</span>
+                  </div>
                   <div className="hec-rule-line">
                     <MapPin size={14} aria-hidden />
                     <span><b>Venues:</b> CS C.Lab 2 &amp; CS C.Lab 4</span>
@@ -276,9 +293,9 @@ export function DatesheetView() {
                 </div>
               </div>
 
-              <div className="hec-schedule-rule-card lab-rule">
+              <div className="hec-schedule-rule-card test-rule batch-ai7">
                 <div className="hec-rule-header">
-                  <span className="hec-type-pill lab">🔬 Hands-on Lab</span>
+                  <span className="hec-type-pill test">📝 Test · AI-7</span>
                   <span className="hec-rule-day">Every Wednesday</span>
                 </div>
                 <div className="hec-rule-time">
@@ -286,6 +303,10 @@ export function DatesheetView() {
                   <b>11:30 AM – 1:15 PM</b>
                 </div>
                 <div className="hec-rule-meta">
+                  <div className="hec-rule-line">
+                    <Users size={14} aria-hidden />
+                    <span><b>Batch:</b> AI-7 (BS Artificial Intelligence)</span>
+                  </div>
                   <div className="hec-rule-line">
                     <MapPin size={14} aria-hidden />
                     <span><b>Venue:</b> CS C.Lab 3</span>
@@ -297,9 +318,9 @@ export function DatesheetView() {
                 </div>
               </div>
 
-              <div className="hec-schedule-rule-card lab-rule">
+              <div className="hec-schedule-rule-card test-rule batch-se7">
                 <div className="hec-rule-header">
-                  <span className="hec-type-pill lab">💻 Hands-on Lab</span>
+                  <span className="hec-type-pill test">📝 Test · SE-7</span>
                   <span className="hec-rule-day">Every Thursday</span>
                 </div>
                 <div className="hec-rule-time">
@@ -307,6 +328,10 @@ export function DatesheetView() {
                   <b>11:30 AM – 1:15 PM</b>
                 </div>
                 <div className="hec-rule-meta">
+                  <div className="hec-rule-line">
+                    <Users size={14} aria-hidden />
+                    <span><b>Batch:</b> SE-7 (BS Software Engineering)</span>
+                  </div>
                   <div className="hec-rule-line">
                     <MapPin size={14} aria-hidden />
                     <span><b>Venue:</b> CS C.Lab 3</span>
@@ -326,24 +351,31 @@ export function DatesheetView() {
               <div className="hec-quick-filters">
                 <button
                   type="button"
-                  className={`hec-chip-btn ${hecTypeFilter === "all" ? "active" : ""}`}
-                  onClick={() => setHecTypeFilter("all")}
+                  className={`hec-chip-btn ${hecBatchFilter === "all" ? "active" : ""}`}
+                  onClick={() => setHecBatchFilter("all")}
                 >
-                  All Sessions ({HEC_SCHEDULE.sessions.length})
+                  All Batches ({HEC_SCHEDULE.sessions.length})
                 </button>
                 <button
                   type="button"
-                  className={`hec-chip-btn ${hecTypeFilter === "Test" ? "active" : ""}`}
-                  onClick={() => setHecTypeFilter("Test")}
+                  className={`hec-chip-btn batch-cs7-btn ${hecBatchFilter === "CS-7" ? "active" : ""}`}
+                  onClick={() => setHecBatchFilter("CS-7")}
                 >
-                  📝 Mock Tests (7)
+                  🎓 CS-7 Tests (7)
                 </button>
                 <button
                   type="button"
-                  className={`hec-chip-btn ${hecTypeFilter === "Lab" ? "active" : ""}`}
-                  onClick={() => setHecTypeFilter("Lab")}
+                  className={`hec-chip-btn batch-ai7-btn ${hecBatchFilter === "AI-7" ? "active" : ""}`}
+                  onClick={() => setHecBatchFilter("AI-7")}
                 >
-                  🔬 Prep Labs (14)
+                  🤖 AI-7 Tests (7)
+                </button>
+                <button
+                  type="button"
+                  className={`hec-chip-btn batch-se7-btn ${hecBatchFilter === "SE-7" ? "active" : ""}`}
+                  onClick={() => setHecBatchFilter("SE-7")}
+                >
+                  💻 SE-7 Tests (7)
                 </button>
               </div>
 
@@ -352,7 +384,7 @@ export function DatesheetView() {
                   type="button"
                   className="btn tap datesheet-ics-btn"
                   onClick={handleDownloadHecIcs}
-                  title="Export full HEC test and lab schedule to Google Calendar / Phone Calendar"
+                  title="Export full HEC test schedule to Google Calendar / Phone Calendar"
                 >
                   <Calendar size={16} aria-hidden />
                   <span>Calendar (.ics)</span>
@@ -383,8 +415,8 @@ export function DatesheetView() {
                   onChange={(e) => setHecVenueFilter(e.target.value)}
                 >
                   <option value="all">All Venues (Labs 2, 3 &amp; 4)</option>
-                  <option value="Lab 2 & Lab 4">Lab 2 &amp; Lab 4 (Tests)</option>
-                  <option value="Lab 3">Lab 3 (Labs)</option>
+                  <option value="Lab 2 & Lab 4">Lab 2 &amp; Lab 4 (CS-7 Tests)</option>
+                  <option value="Lab 3">Lab 3 (AI-7 &amp; SE-7 Tests)</option>
                 </select>
               </label>
 
@@ -399,10 +431,10 @@ export function DatesheetView() {
                   onChange={(e) => setHecInstructorFilter(e.target.value)}
                 >
                   <option value="all">All Faculty</option>
-                  <option value="Dr Fahad / Mr. Waseem">Dr Fahad / Mr. Waseem</option>
-                  <option value="Mr. Umar Zia">Mr. Umar Zia</option>
-                  <option value="Ms Noor">Ms Noor</option>
-                  <option value="Ms Munazza">Ms Munazza</option>
+                  <option value="Dr Fahad / Mr. Waseem">Dr Fahad / Mr. Waseem (CS-7)</option>
+                  <option value="Mr. Umar Zia">Mr. Umar Zia (AI-7)</option>
+                  <option value="Ms Noor">Ms Noor (SE-7 Nov–Dec)</option>
+                  <option value="Ms Munazza">Ms Munazza (SE-7 Dec–Jan)</option>
                 </select>
               </label>
 
@@ -411,7 +443,7 @@ export function DatesheetView() {
                 <input
                   type="search"
                   className="input office-search-input"
-                  placeholder="Search date, day, teacher, or venue…"
+                  placeholder="Search CS-7, AI-7, SE-7, date, day, teacher, or venue…"
                   value={hecSearch}
                   onChange={(e) => setHecSearch(e.target.value)}
                 />
@@ -426,18 +458,18 @@ export function DatesheetView() {
                 <Calendar size={32} aria-hidden />
                 <h3>No HEC sessions match your filters</h3>
                 <p className="quiet">
-                  Try clearing the search query or selecting "All Sessions".
+                  Try clearing the search query or selecting "All Batches".
                 </p>
               </div>
             ) : (
               displayedHecSessions.map((session) => {
                 const timeInfo = getHecSessionTimeInfo(session, now || new Date());
-                const isTest = session.type === "Test";
+                const batchClass = session.targetBatch === "CS-7" ? "batch-cs7" : session.targetBatch === "AI-7" ? "batch-ai7" : "batch-se7";
 
                 return (
                   <div
                     key={session.id}
-                    className={`datesheet-card hec-session-card ${timeInfo.status === "completed" ? "completed" : ""} ${
+                    className={`datesheet-card hec-session-card ${batchClass} ${timeInfo.status === "completed" ? "completed" : ""} ${
                       timeInfo.status === "in_progress" ? "in-progress" : ""
                     }`}
                   >
@@ -448,8 +480,11 @@ export function DatesheetView() {
                       </div>
 
                       <div className="datesheet-status-pill-wrap">
-                        <span className={`hec-type-chip ${isTest ? "type-test" : "type-lab"}`}>
-                          {isTest ? "📝 Mock Test" : "🔬 Prep Lab"}
+                        <span className={`hec-batch-pill ${batchClass}`}>
+                          {session.targetBatch}
+                        </span>
+                        <span className="hec-type-chip type-test">
+                          📝 Test
                         </span>
                         <span className={`exam-status-pill ${timeInfo.status}`}>
                           {timeInfo.badgeLabel}
@@ -459,7 +494,7 @@ export function DatesheetView() {
 
                     <div className="datesheet-course-info">
                       <span className="fine quiet" style={{ fontWeight: 600 }}>
-                        {session.week} · {session.time}
+                        {session.week} · {session.time} · <b>{session.batchFull}</b>
                       </span>
                       <h3 className="datesheet-course-title" style={{ marginTop: 2, marginBottom: 4 }}>
                         {session.title}

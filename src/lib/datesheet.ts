@@ -10,7 +10,10 @@ export interface HecSession {
   time: string;
   startTime: string;
   endTime: string;
-  type: "Test" | "Lab";
+  type: string;
+  targetBatch: "CS-7" | "AI-7" | "SE-7";
+  batchFull: string;
+  batchAliases: string[];
   venue: string;
   rooms: string[];
   instructor: string;
@@ -28,10 +31,12 @@ export interface HecSchedulePayload {
   endDate: string;
   expirationIso: string;
   notice: string;
+  batches: string[];
   venues: Array<{
     name: string;
     type: string;
     slots: string;
+    batch?: string;
     invigilators?: string;
     instructors?: string;
   }>;
@@ -218,9 +223,11 @@ export function generateHecIcs(calendarTitle = "CUI Attock HEC Competency Test S
     ics.push(`DTSTAMP:20261124T000000Z`);
     ics.push(`DTSTART;TZID=Asia/Karachi:${startStr}`);
     ics.push(`DTEND;TZID=Asia/Karachi:${endStr}`);
-    ics.push(`SUMMARY:${s.title} (${s.type})`);
+    ics.push(`SUMMARY:${s.title}`);
     ics.push(`LOCATION:${s.venue}`);
-    ics.push(`DESCRIPTION:${s.title}\\nVenue: ${s.venue}\\nInstructor/Invigilator: ${s.instructor}\\nTime: ${s.time}\\n${s.description}`);
+    ics.push(
+      `DESCRIPTION:${s.title}\\nTarget Batch: ${s.targetBatch} (${s.batchFull})\\nVenue: ${s.venue}\\nInstructor/Invigilator: ${s.instructor}\\nTime: ${s.time}\\n${s.description}`,
+    );
     ics.push("BEGIN:VALARM");
     ics.push("ACTION:DISPLAY");
     ics.push(`DESCRIPTION:Upcoming HEC Test/Lab: ${s.title} in ${s.venue}`);

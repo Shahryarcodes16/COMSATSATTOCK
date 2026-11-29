@@ -288,7 +288,7 @@ export function Sidebar() {
             <span className="datesheet-badge-text">HEC COMPETENCY</span>
           </div>
           <p className="datesheet-sidebar-title">HEC Test Schedule</p>
-          <p className="datesheet-sidebar-desc">Nov 24 – Jan 21 (Labs 2, 3 &amp; 4)</p>
+          <p className="datesheet-sidebar-desc">CS-7 (Tue) · AI-7 (Wed) · SE-7 (Thu)</p>
           <button
             type="button"
             className={`btn tap datesheet-sidebar-btn ${view === "datesheet" ? "solid" : ""}`}

@@ -6,19 +6,21 @@
   "startDate": "2026-11-24",
   "endDate": "2027-01-21",
   "expirationIso": "2027-01-21T23:59:59+05:00",
-  "notice": "Official university-wide preparation for HEC Undergraduate Competency Test (UCT). Weekly mock tests every Tuesday (10:00–11:30 AM in Labs 2 & 4) and hands-on preparation labs every Wednesday & Thursday (11:30 AM–1:15 PM in Lab 3).",
+  "notice": "Official university-wide preparation for HEC Undergraduate Competency Test (UCT). Weekly competency tests: Tuesdays for CS-7 (10:00–11:30 AM in Labs 2 & 4), Wednesdays for AI-7 (11:30 AM–1:15 PM in Lab 3), and Thursdays for SE-7 (11:30 AM–1:15 PM in Lab 3).",
   "venues": [
     {
       "name": "Lab 2 & Lab 4",
-      "type": "Test Venue",
+      "type": "Test Venue (CS-7)",
       "slots": "Tuesdays 10:00 - 11:30 AM",
+      "batch": "CS-7 (BS Computer Science)",
       "invigilators": "Dr Fahad / Mr. Waseem"
     },
     {
       "name": "Lab 3",
-      "type": "Preparation Lab Venue",
+      "type": "Test Venue (AI-7 & SE-7)",
       "slots": "Wednesdays & Thursdays 11:30 AM - 1:15 PM",
-      "instructors": "Mr. Umar Zia / Ms Noor / Ms Munazza"
+      "batch": "AI-7 (Wednesdays) & SE-7 (Thursdays)",
+      "instructors": "Mr. Umar Zia (AI-7) / Ms Noor & Ms Munazza (SE-7)"
     }
   ],
   "instructors": [
@@ -39,11 +41,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Mock Test 1",
+      "title": "HEC Competency Test 1 (CS-7)",
       "week": "Week 1",
-      "description": "General & Domain Competency Mock Assessment in computer laboratories 2 & 4."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 2,
@@ -53,13 +67,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 1",
+      "title": "HEC Competency Test 1 (AI-7)",
       "week": "Week 1",
-      "description": "Practical Problem Solving & Assessment Techniques Practice."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 3,
@@ -69,13 +94,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Noor",
-      "title": "HEC Preparation Lab 2",
+      "title": "HEC Competency Test 1 (SE-7)",
       "week": "Week 1",
-      "description": "Analytical Reasoning & Technical Questions Review."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Noor.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     },
     {
       "id": 4,
@@ -87,11 +123,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Mock Test 2",
+      "title": "HEC Competency Test 2 (CS-7)",
       "week": "Week 2",
-      "description": "Quantitative Reasoning & Core Domain Test."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 5,
@@ -101,13 +149,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 3",
+      "title": "HEC Competency Test 2 (AI-7)",
       "week": "Week 2",
-      "description": "Hands-on Algorithm & Data Evaluation Lab."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 6,
@@ -117,13 +176,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Noor",
-      "title": "HEC Preparation Lab 4",
+      "title": "HEC Competency Test 2 (SE-7)",
       "week": "Week 2",
-      "description": "Advanced Conceptual Practice & Speed Drills."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Noor.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     },
     {
       "id": 7,
@@ -135,11 +205,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Mock Test 3",
+      "title": "HEC Competency Test 3 (CS-7)",
       "week": "Week 3",
-      "description": "Mid-Phase Simulated Competency Exam under standard HEC timing."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 8,
@@ -149,13 +231,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 5",
+      "title": "HEC Competency Test 3 (AI-7)",
       "week": "Week 3",
-      "description": "Mock Test 3 Paper Review, Common Errors & Solutions."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 9,
@@ -165,13 +258,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Noor",
-      "title": "HEC Preparation Lab 6",
+      "title": "HEC Competency Test 3 (SE-7)",
       "week": "Week 3",
-      "description": "Focused Practice Session on Analytical Question Banks."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Noor.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     },
     {
       "id": 10,
@@ -183,11 +287,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Mock Test 4",
+      "title": "HEC Competency Test 4 (CS-7)",
       "week": "Week 4",
-      "description": "Comprehensive Practice Test Session 4."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 11,
@@ -197,13 +313,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 7",
+      "title": "HEC Competency Test 4 (AI-7)",
       "week": "Week 4",
-      "description": "Complex Problem Deconstructions & Test Strategies."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 12,
@@ -213,13 +340,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Munazza",
-      "title": "HEC Preparation Lab 8",
+      "title": "HEC Competency Test 4 (SE-7)",
       "week": "Week 4",
-      "description": "Core Subject Depth & Section Performance Practice."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Munazza.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     },
     {
       "id": 13,
@@ -231,11 +369,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Mock Test 5",
+      "title": "HEC Competency Test 5 (CS-7)",
       "week": "Week 5",
-      "description": "Pre-Winter Break Mock Assessment."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 14,
@@ -245,13 +395,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 9",
+      "title": "HEC Competency Test 5 (AI-7)",
       "week": "Week 5",
-      "description": "Pre-Vacation Review & Self-Study Plan Assignment."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 15,
@@ -261,13 +422,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Munazza",
-      "title": "HEC Preparation Lab 10",
+      "title": "HEC Competency Test 5 (SE-7)",
       "week": "Week 5",
-      "description": "Comprehensive Section Review before Winter Break."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Munazza.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     },
     {
       "id": 16,
@@ -279,11 +451,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Mock Test 6",
+      "title": "HEC Competency Test 6 (CS-7)",
       "week": "Week 6",
-      "description": "Post-Break Readiness Assessment in Labs 2 & 4."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 17,
@@ -293,13 +477,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 11",
+      "title": "HEC Competency Test 6 (AI-7)",
       "week": "Week 6",
-      "description": "Post-Break Review & Weak Area Strengthening."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 18,
@@ -309,13 +504,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Munazza",
-      "title": "HEC Preparation Lab 12",
+      "title": "HEC Competency Test 6 (SE-7)",
       "week": "Week 6",
-      "description": "High-Yield Topics & Time Management Drill."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Munazza.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     },
     {
       "id": 19,
@@ -327,11 +533,23 @@
       "endTime": "11:30 AM",
       "type": "Test",
       "venue": "Lab 2 & Lab 4",
-      "rooms": ["CS C.Lab 2", "CS C.Lab 4"],
+      "rooms": [
+        "CS C.Lab 2",
+        "CS C.Lab 4"
+      ],
       "instructor": "Dr Fahad / Mr. Waseem",
-      "title": "HEC Competency Grand Mock Test",
+      "title": "HEC Competency Test 7 (CS-7)",
       "week": "Week 7 (Final)",
-      "description": "Final Full-Length Practice Test prior to official HEC exam."
+      "description": "HEC Competency Test for CS-7 students in Lab 2 & Lab 4, supervised by Dr Fahad & Mr. Waseem.",
+      "targetBatch": "CS-7",
+      "batchFull": "BS Computer Science (7th Semester)",
+      "batchAliases": [
+        "CS-7",
+        "BCS-VII",
+        "BS(CS)-VII",
+        "CS 7",
+        "BCS-7"
+      ]
     },
     {
       "id": 20,
@@ -341,13 +559,24 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Mr. Umar Zia",
-      "title": "HEC Preparation Lab 13",
+      "title": "HEC Competency Test 7 (AI-7)",
       "week": "Week 7 (Final)",
-      "description": "Final Paper Discussion, Tips & Confidence Building."
+      "description": "HEC Competency Test for AI-7 students in Lab 3, conducted by Mr. Umar Zia.",
+      "targetBatch": "AI-7",
+      "batchFull": "BS Artificial Intelligence (7th Semester)",
+      "batchAliases": [
+        "AI-7",
+        "BAI-VII",
+        "BS(AI)-VII",
+        "AI 7",
+        "BAI-7"
+      ]
     },
     {
       "id": 21,
@@ -357,13 +586,29 @@
       "time": "11:30 AM - 1:15 PM",
       "startTime": "11:30 AM",
       "endTime": "1:15 PM",
-      "type": "Lab",
+      "type": "Test",
       "venue": "Lab 3",
-      "rooms": ["CS C.Lab 3"],
+      "rooms": [
+        "CS C.Lab 3"
+      ],
       "instructor": "Ms Munazza",
-      "title": "HEC Preparation Lab 14",
+      "title": "HEC Competency Test 7 (SE-7)",
       "week": "Week 7 (Final)",
-      "description": "Concluding Session: Test-Day Guidelines & Strategy Session."
+      "description": "HEC Competency Test for SE-7 students in Lab 3, conducted by Ms Munazza.",
+      "targetBatch": "SE-7",
+      "batchFull": "BS Software Engineering (7th Semester)",
+      "batchAliases": [
+        "SE-7",
+        "BSE-VII",
+        "BS(SE)-VII",
+        "SE 7",
+        "BSE-7"
+      ]
     }
+  ],
+  "batches": [
+    "CS-7",
+    "AI-7",
+    "SE-7"
   ]
 }

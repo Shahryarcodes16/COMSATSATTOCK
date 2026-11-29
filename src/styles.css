@@ -6492,6 +6492,75 @@
   color: #0891b2;
 }
 
+/* Batch-specific styling for CS-7, AI-7, and SE-7 */
+.hec-batch-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.hec-batch-pill.batch-cs7 {
+  background: color-mix(in srgb, #3b82f6 18%, transparent);
+  color: #2563eb;
+  border: 1px solid color-mix(in srgb, #3b82f6 35%, transparent);
+}
+
+.hec-batch-pill.batch-ai7 {
+  background: color-mix(in srgb, #8b5cf6 18%, transparent);
+  color: #7c3aed;
+  border: 1px solid color-mix(in srgb, #8b5cf6 35%, transparent);
+}
+
+.hec-batch-pill.batch-se7 {
+  background: color-mix(in srgb, #0d9488 18%, transparent);
+  color: #0f766e;
+  border: 1px solid color-mix(in srgb, #0d9488 35%, transparent);
+}
+
+.hec-schedule-rule-card.batch-cs7 {
+  border-top: 3.5px solid #3b82f6;
+}
+
+.hec-schedule-rule-card.batch-ai7 {
+  border-top: 3.5px solid #8b5cf6;
+}
+
+.hec-schedule-rule-card.batch-se7 {
+  border-top: 3.5px solid #0d9488;
+}
+
+.hec-session-card.batch-cs7 {
+  border-left-color: #3b82f6;
+}
+
+.hec-session-card.batch-ai7 {
+  border-left-color: #8b5cf6;
+}
+
+.hec-session-card.batch-se7 {
+  border-left-color: #0d9488;
+}
+
+.hec-chip-btn.batch-cs7-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.hec-chip-btn.batch-ai7-btn.active {
+  background: #7c3aed;
+  color: #ffffff;
+  border-color: #7c3aed;
+}
+
+.hec-chip-btn.batch-se7-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
 @media (max-width: 640px) {
   .hec-main-tabs-wrap {
     grid-template-columns: 1fr;

@@ -461,11 +461,11 @@ export function TodayView() {
           <div className="datesheet-today-banner-content">
             <span className="datesheet-today-tag">
               <CalendarDays size={14} aria-hidden />
-              HEC COMPETENCY TEST PREPARATION · ACTIVE
+              HEC COMPETENCY TEST SCHEDULE · ACTIVE
             </span>
-            <h3>HEC Competency Test &amp; Preparation Schedule</h3>
+            <h3>HEC Competency Tests (CS-7, AI-7 &amp; SE-7)</h3>
             <p>
-              Weekly Mock Tests every <b>Tuesday (10:00 – 11:30 AM in Labs 2 &amp; 4)</b> and Preparation Labs every <b>Wednesday &amp; Thursday (11:30 AM – 1:15 PM in Lab 3)</b> running through <b>21 January 2027</b>.
+              Weekly competency tests: <b>Tuesdays for CS-7</b> (10:00 – 11:30 AM in Labs 2 &amp; 4), <b>Wednesdays for AI-7</b> (11:30 AM – 1:15 PM in Lab 3), and <b>Thursdays for SE-7</b> (11:30 AM – 1:15 PM in Lab 3) running through <b>21 January 2027</b>.
             </p>
           </div>
           <button

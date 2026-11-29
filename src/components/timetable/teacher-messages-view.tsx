@@ -565,9 +565,9 @@ export function TeacherMessagesView() {
       >
         <Sparkles size={18} color="#8b5cf6" aria-hidden />
         <div style={{ flex: 1, fontSize: "0.86rem" }}>
-          <strong style={{ color: "#7c3aed" }}>HEC Competency Test Preparation Schedule Active</strong>
+          <strong style={{ color: "#7c3aed" }}>HEC Competency Test Schedule (CS-7, AI-7 &amp; SE-7)</strong>
           <p style={{ margin: "2px 0 0 0", color: "var(--c-muted)" }}>
-            Tuesday Mock Tests (10:00 – 11:30 AM in Labs 2 &amp; 4) and Wednesday/Thursday Hands-on Labs (11:30 AM – 1:15 PM in Lab 3) running Nov 24, 2026 – Jan 21, 2027.
+            Weekly Tests: Tuesdays for CS-7 (10:00 – 11:30 AM in Labs 2 &amp; 4), Wednesdays for AI-7 (11:30 AM – 1:15 PM in Lab 3), and Thursdays for SE-7 (11:30 AM – 1:15 PM in Lab 3).
           </p>
         </div>
         <button
