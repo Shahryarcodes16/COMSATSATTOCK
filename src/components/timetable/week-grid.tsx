@@ -70,25 +70,27 @@ export function WeekGrid({ list, focusDay, liveDay, liveSlot, caption, onDayChan
       return (
         <article
           key={key}
-          className={`mini${live && !cancelled ? " live" : ""}${lab ? " lab" : ""}${entry.isMakeup ? " makeup-class" : ""}${cancelled ? " cancelled-mini" : ""}`}
+          className={`mini${live && !cancelled ? " live" : ""}${lab ? " lab" : ""}${entry.isHecTest ? " lab" : ""}${entry.isMakeup ? " makeup-class" : ""}${cancelled ? " cancelled-mini" : ""}`}
         >
           <div className="mini-label">
             <span>
               {cancelled
                 ? "❌ Cancelled"
-                : entry.isMakeup
-                  ? "⭐ Makeup Class"
-                  : entry.repeater
-                    ? "Repeater"
-                    : lab
-                      ? "Lab"
-                      : "Lecture"}
+                : entry.isHecTest
+                  ? "📝 HEC Test"
+                  : entry.isMakeup
+                    ? "⭐ Makeup Class"
+                    : entry.repeater
+                      ? "Repeater"
+                      : lab
+                        ? "Lab"
+                        : "Lecture"}
             </span>
             {live && !cancelled ? <span className="flag now">Now</span> : null}
             {cancelled ? <span className="flag cancelled-pill">Room Free</span> : null}
           </div>
           <strong style={{ textDecoration: cancelled ? "line-through" : undefined, opacity: cancelled ? 0.65 : 1 }}>
-            {subjects[entry.subject]}
+            {entry.isHecTest && entry.hecTitle ? entry.hecTitle : subjects[entry.subject]}
           </strong>
           <span className="mini-caption">{[...new Set(group.map(caption))].join(" · ")}</span>
           {cancelled && cancelled.reason && (

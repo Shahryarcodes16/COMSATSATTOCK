@@ -789,6 +789,11 @@ export function FacultyWorkspaceView({
                             ❌ CANCELLED TODAY
                           </span>
                         )}
+                        {c.isHecTest && (
+                          <span className="lecture-status-badge" style={{ background: "var(--c-accent)", color: "#fff" }}>
+                            📝 HEC Test
+                          </span>
+                        )}
                         {c.isMakeup && (
                           <span className="lecture-status-badge makeup-pill">
                             ⭐ Makeup Class
@@ -815,7 +820,7 @@ export function FacultyWorkspaceView({
 
                     {/* Course Title */}
                     <div className="lecture-title-row">
-                      <h4>{subjects[c.subject]}</h4>
+                      <h4>{c.isHecTest && c.hecTitle ? c.hecTitle : subjects[c.subject]}</h4>
                       {isLab && <span className="lab-tag-pill">🧪 Lab Session</span>}
                       {c.makeupNote && <span className="makeup-note-text">Note: {c.makeupNote}</span>}
                     </div>

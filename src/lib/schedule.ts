@@ -1,4 +1,5 @@
 import raw from "../data/timetable.json" with { type: "json" };
+import hecScheduleData from "../data/hec-competency-schedule.json" with { type: "json" };
 import { getActiveArrangedMakeupClasses, getArrangedMakeupClasses, toClassEntry } from "./makeup-classes.ts";
 import { getFacultyEmail } from "./faculty.ts";
 import { CAMPUS_TIME_ZONE } from "./campus.ts";
@@ -33,7 +34,12 @@ export function getCampusMinutes(date: Date | null = new Date()) {
 export const batches: string[] = [...raw.b];
 export const rooms: string[] = [...raw.r];
 export const teachers: string[] = [...raw.t];
+export const HEC_SUBJECT_NAME = "HEC Competency Test";
 export const subjects: string[] = [...raw.s];
+if (!subjects.includes(HEC_SUBJECT_NAME)) {
+  subjects.push(HEC_SUBJECT_NAME);
+}
+export const HEC_SUBJECT_INDEX = subjects.indexOf(HEC_SUBJECT_NAME);
 
 export type ClassEntry = {
   day: number;
@@ -46,6 +52,9 @@ export type ClassEntry = {
   isMakeup?: boolean;
   makeupId?: string;
   makeupNote?: string;
+  isHecTest?: boolean;
+  hecTitle?: string;
+  hecBatch?: string;
 };
 
 export const entries: ClassEntry[] = raw.e.map(
@@ -306,6 +315,9 @@ export function setActiveTimetable(
 
   subjects.length = 0;
   subjects.push(...data.s);
+  if (!subjects.includes(HEC_SUBJECT_NAME)) {
+    subjects.push(HEC_SUBJECT_NAME);
+  }
 
   entries.length = 0;
   for (const [day, slot, batch, room, teacher, subject, repeater] of data.e) {
@@ -357,9 +369,106 @@ if (typeof window !== "undefined") {
   }
 }
 
+/**
+ * Returns whether the official HEC Undergraduate Competency Test schedule is currently active.
+ */
+export function isHecScheduleActive(now?: Date | null): boolean {
+  if (!hecScheduleData || (hecScheduleData as { active?: boolean }).active === false) return false;
+  try {
+    const current = now ?? new Date();
+    const expireTime = new Date((hecScheduleData as { expirationIso: string }).expirationIso).getTime();
+    return current.getTime() <= expireTime;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Generates synthetic ClassEntry objects for weekly HEC Competency Tests.
+ * Tests are held:
+ * - Tuesdays Slot 1 (10:00 - 11:30 AM): CS-7 in Lab 2 (Dr. Fahad) & Lab 4 (Mr. Waseem)
+ * - Wednesdays Slot 2 (11:30 AM - 1:15 PM): AI-7 in Lab 3 (Mr. Umar Zia)
+ * - Thursdays Slot 2 (11:30 AM - 1:15 PM): SE-7 in Lab 3 (Dr. Noor Muhammad & Ms. Munazza)
+ */
+export function getHecClassEntries(now?: Date | null): ClassEntry[] {
+  if (!isHecScheduleActive(now)) return [];
+
+  const csBatch = batches.indexOf("BS(CS)-VII") >= 0 ? batches.indexOf("BS(CS)-VII") : 33;
+  const aiBatch = batches.indexOf("BS(AI)-VII") >= 0 ? batches.indexOf("BS(AI)-VII") : 11;
+  const seBatch = batches.indexOf("BS(SE)-VII") >= 0 ? batches.indexOf("BS(SE)-VII") : 54;
+
+  const lab2 = rooms.indexOf("CS C.Lab 2") >= 0 ? rooms.indexOf("CS C.Lab 2") : 9;
+  const lab3 = rooms.indexOf("CS C.Lab 3") >= 0 ? rooms.indexOf("CS C.Lab 3") : 10;
+  const lab4 = rooms.indexOf("CS C.Lab 4") >= 0 ? rooms.indexOf("CS C.Lab 4") : 11;
+
+  const fahad = teachers.findIndex((t) => t.includes("Fahad")) >= 0 ? teachers.findIndex((t) => t.includes("Fahad")) : 12;
+  const waseem = teachers.findIndex((t) => t.includes("Waseem")) >= 0 ? teachers.findIndex((t) => t.includes("Waseem")) : 70;
+  const umar = teachers.findIndex((t) => t.includes("Umar")) >= 0 ? teachers.findIndex((t) => t.includes("Umar")) : 78;
+  const noor = teachers.findIndex((t) => t.includes("Noor")) >= 0 ? teachers.findIndex((t) => t.includes("Noor")) : 37;
+
+  let subjIdx = subjects.indexOf(HEC_SUBJECT_NAME);
+  if (subjIdx < 0) subjIdx = HEC_SUBJECT_INDEX;
+
+  return [
+    // Tuesday Slot 1 (10:00 - 11:30 AM): CS-7 in Lab 2 & Lab 4
+    {
+      day: 1,
+      slot: 1,
+      batch: csBatch,
+      room: lab2,
+      teacher: fahad,
+      subject: subjIdx,
+      repeater: false,
+      isHecTest: true,
+      hecTitle: "HEC Competency Test (CS-7)",
+      hecBatch: "CS-7",
+    },
+    {
+      day: 1,
+      slot: 1,
+      batch: csBatch,
+      room: lab4,
+      teacher: waseem,
+      subject: subjIdx,
+      repeater: false,
+      isHecTest: true,
+      hecTitle: "HEC Competency Test (CS-7)",
+      hecBatch: "CS-7",
+    },
+    // Wednesday Slot 2 (11:30 AM - 1:15 PM): AI-7 in Lab 3
+    {
+      day: 2,
+      slot: 2,
+      batch: aiBatch,
+      room: lab3,
+      teacher: umar,
+      subject: subjIdx,
+      repeater: false,
+      isHecTest: true,
+      hecTitle: "HEC Competency Test (AI-7)",
+      hecBatch: "AI-7",
+    },
+    // Thursday Slot 2 (11:30 AM - 1:15 PM): SE-7 in Lab 3
+    {
+      day: 3,
+      slot: 2,
+      batch: seBatch,
+      room: lab3,
+      teacher: noor,
+      subject: subjIdx,
+      repeater: false,
+      isHecTest: true,
+      hecTitle: "HEC Competency Test (SE-7)",
+      hecBatch: "SE-7",
+    },
+  ];
+}
+
 export function getAllEntries(): ClassEntry[] {
   const makeup = getActiveArrangedMakeupClasses().map(toClassEntry);
-  return makeup.length > 0 ? [...entries, ...makeup] : entries;
+  const hec = getHecClassEntries();
+  const extra = [...makeup, ...hec];
+  return extra.length > 0 ? [...entries, ...extra] : entries;
 }
 
 export function at(day: number, slot: number): ClassEntry[] {
@@ -367,7 +476,9 @@ export function at(day: number, slot: number): ClassEntry[] {
   const makeup = getActiveArrangedMakeupClasses()
     .filter((m) => m.day === day && m.slot === slot)
     .map(toClassEntry);
-  return makeup.length > 0 ? [...base, ...makeup] : base;
+  const hec = getHecClassEntries().filter((h) => h.day === day && h.slot === slot);
+  const extra = [...makeup, ...hec];
+  return extra.length > 0 ? [...base, ...extra] : base;
 }
 
 export function forBatch(id: number): ClassEntry[] {
@@ -375,7 +486,9 @@ export function forBatch(id: number): ClassEntry[] {
   const makeup = getActiveArrangedMakeupClasses()
     .filter((m) => m.batch === id)
     .map(toClassEntry);
-  return makeup.length > 0 ? [...base, ...makeup] : base;
+  const hec = getHecClassEntries().filter((h) => h.batch === id);
+  const extra = [...makeup, ...hec];
+  return extra.length > 0 ? [...base, ...extra] : base;
 }
 
 export function forTeacher(id: number): ClassEntry[] {
@@ -383,7 +496,9 @@ export function forTeacher(id: number): ClassEntry[] {
   const makeup = getActiveArrangedMakeupClasses()
     .filter((m) => m.teacher === id)
     .map(toClassEntry);
-  return makeup.length > 0 ? [...base, ...makeup] : base;
+  const hec = getHecClassEntries().filter((h) => h.teacher === id);
+  const extra = [...makeup, ...hec];
+  return extra.length > 0 ? [...base, ...extra] : base;
 }
 
 export function forRoom(id: number): ClassEntry[] {
@@ -391,7 +506,9 @@ export function forRoom(id: number): ClassEntry[] {
   const makeup = getActiveArrangedMakeupClasses()
     .filter((m) => m.room === id)
     .map(toClassEntry);
-  return makeup.length > 0 ? [...base, ...makeup] : base;
+  const hec = getHecClassEntries().filter((h) => h.room === id);
+  const extra = [...makeup, ...hec];
+  return extra.length > 0 ? [...base, ...extra] : base;
 }
 
 export function forSubject(id: number): ClassEntry[] {
@@ -399,7 +516,9 @@ export function forSubject(id: number): ClassEntry[] {
   const makeup = getActiveArrangedMakeupClasses()
     .filter((m) => m.subject === id)
     .map(toClassEntry);
-  return makeup.length > 0 ? [...base, ...makeup] : base;
+  const hec = getHecClassEntries().filter((h) => h.subject === id);
+  const extra = [...makeup, ...hec];
+  return extra.length > 0 ? [...base, ...extra] : base;
 }
 
 export function groupBySlot(list: ClassEntry[], day: number, slot: number): ClassEntry[] {
@@ -526,6 +645,10 @@ export function searchCatalog(query: string): {
 
 export function summarize(list: ClassEntry[]): string {
   const parts = list.slice(0, 2).map((entry) => {
+    if (entry.isHecTest && entry.hecTitle) {
+      const who = entry.teacher >= 0 ? teachers[entry.teacher] : "";
+      return `${entry.hecTitle} (${batches[entry.batch] || entry.hecBatch}${who ? ` · ${who}` : ""})`;
+    }
     const bits = [batches[entry.batch]];
     if (entry.teacher >= 0) bits.push(teachers[entry.teacher]);
     return bits.join(" · ");
@@ -550,8 +673,9 @@ export function formatSchedule(title: string, list: ClassEntry[]): string {
       const who = entry.teacher >= 0 ? teachers[entry.teacher] : "Faculty not listed";
       const room = entry.room >= 0 ? rooms[entry.room] : "Room not listed";
       const flag = entry.repeater ? " (repeater)" : "";
+      const subj = entry.isHecTest && entry.hecTitle ? entry.hecTitle : subjects[entry.subject];
       lines.push(
-        `  ${spanLabel(block.start, block.end)}  ${subjects[entry.subject]}${flag} · ${who} · ${room}`,
+        `  ${spanLabel(block.start, block.end)}  ${subj}${flag} · ${who} · ${room}`,
       );
     }
     lines.push("");

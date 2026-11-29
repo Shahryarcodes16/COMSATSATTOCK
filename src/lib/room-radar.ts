@@ -94,8 +94,8 @@ export function getFreeRoomsForSlot(day: number, slot: number): FreeRoomDetail[]
       );
       if (classEntry) {
         nextClass = {
-          subject: subjects[classEntry.subject] || "Class",
-          batch: batches[classEntry.batch] || "",
+          subject: classEntry.isHecTest && classEntry.hecTitle ? classEntry.hecTitle : (subjects[classEntry.subject] || "Class"),
+          batch: classEntry.hecBatch || (batches[classEntry.batch] || ""),
           teacher: classEntry.teacher >= 0 ? teachers[classEntry.teacher] : "",
           slot: upcomingClassSlot,
           startTime: SLOTS[upcomingClassSlot]?.start || "",

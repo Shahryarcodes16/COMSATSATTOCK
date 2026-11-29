@@ -107,11 +107,13 @@ export function ClassList({
             <div>
               <div className="class-kind">
                 <span>
-                  {entry.isMakeup
-                    ? "⭐ Make-up Class"
-                    : /lab/i.test(subjects[entry.subject])
-                      ? "Practical lab"
-                      : "Lecture"}
+                  {entry.isHecTest
+                    ? "📝 HEC Competency Test"
+                    : entry.isMakeup
+                      ? "⭐ Make-up Class"
+                      : /lab/i.test(subjects[entry.subject])
+                        ? "Practical lab"
+                        : "Lecture"}
                 </span>
                 <span>
                   {SLOTS[block.start].label}
@@ -144,7 +146,7 @@ export function ClassList({
 
               <p className={`subject ${isCancelled ? "subject-cancelled" : ""}`}>
                 <span style={{ textDecoration: isCancelled ? "line-through" : undefined, opacity: isCancelled ? 0.7 : 1 }}>
-                  {subjects[entry.subject]}
+                  {entry.isHecTest && entry.hecTitle ? entry.hecTitle : subjects[entry.subject]}
                 </span>
                 <span className="flags">
                   {entry.repeater ? <span className="flag">Repeater</span> : null}

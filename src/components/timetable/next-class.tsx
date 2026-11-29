@@ -66,6 +66,14 @@ export function NextClassPanel() {
             </div>
           )}
 
+          {next.entry.isHecTest && !cancellationRecord && (
+            <div className="next-makeup-strip" style={{ borderColor: "var(--c-accent)" }}>
+              <span className="next-makeup-pill" style={{ background: "var(--c-accent)", color: "#fff" }}>
+                📝 HEC COMPETENCY TEST
+              </span>
+            </div>
+          )}
+
           {next.entry.isMakeup && !cancellationRecord && (
             <div className="next-makeup-strip">
               <span className="next-makeup-pill">
@@ -83,10 +91,10 @@ export function NextClassPanel() {
             {active && !cancellationRecord && <span className="next-live-dot" aria-hidden />}
             {cancellationRecord
               ? `${active ? "Scheduled now (Cancelled)" : DAYS[clock.focusDay]} · ${spanLabel(next.start, next.end)}`
-              : `${next.entry.isMakeup ? "Make-up · " : ""}${active ? "In progress" : DAYS[clock.focusDay]} · ${spanLabel(next.start, next.end)}`}
+              : `${next.entry.isHecTest ? "HEC Test · " : next.entry.isMakeup ? "Make-up · " : ""}${active ? "In progress" : DAYS[clock.focusDay]} · ${spanLabel(next.start, next.end)}`}
           </span>
           <h3 className={cancellationRecord ? "cancelled-next-title" : ""}>
-            {subjects[next.entry.subject]}
+            {next.entry.isHecTest && next.entry.hecTitle ? next.entry.hecTitle : subjects[next.entry.subject]}
           </h3>
           {next.entry.teacher >= 0 ? (
             <p className="next-meta-row">

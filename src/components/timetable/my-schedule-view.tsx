@@ -481,7 +481,13 @@ export function MyScheduleView() {
                             <span className="cancelled-side-badge">CANCELLED</span>
                           ) : (
                             <>
-                              {entry.isMakeup ? <span className="makeup-badge-tag">⭐ Make-up Class</span> : null}
+                              {entry.isHecTest ? (
+                                <span className="makeup-badge-tag" style={{ background: "var(--c-accent)", color: "#fff" }}>
+                                  📝 HEC Test
+                                </span>
+                              ) : entry.isMakeup ? (
+                                <span className="makeup-badge-tag">⭐ Make-up Class</span>
+                              ) : null}
                               {isLive ? <span className="live-pill">In Progress</span> : null}
                               {isPast ? <span className="past-pill">Finished</span> : null}
                             </>
@@ -508,7 +514,7 @@ export function MyScheduleView() {
 
                           <h3 className="course-title">
                             <span className={cancellation ? "cancelled-course-title" : ""}>
-                              {subjects[entry.subject]}
+                              {entry.isHecTest && entry.hecTitle ? entry.hecTitle : subjects[entry.subject]}
                             </span>
                             {entry.repeater ? (
                               <span className="repeater-tag">Repeater</span>

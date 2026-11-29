@@ -12,6 +12,8 @@ import {
   teachers,
   subjects,
   entries,
+  getAllEntries,
+  at,
   campusParts,
   timeLabel,
   type ClassEntry,
@@ -624,7 +626,7 @@ export function getRoomUtilizationStats(
   rawList?: TimetableRaw,
 ): RoomUtilizationStat[] {
   const roomNames = rawList ? rawList.r : rooms;
-  const rawEntries = rawList ? rawList.e : entries.map((e) => [e.day, e.slot, e.batch, e.room, e.teacher, e.subject, e.repeater ? 1 : 0]);
+  const rawEntries = rawList ? rawList.e : getAllEntries().map((e) => [e.day, e.slot, e.batch, e.room, e.teacher, e.subject, e.repeater ? 1 : 0]);
 
   const stats: RoomUtilizationStat[] = [];
 
@@ -756,13 +758,16 @@ export function getCampusPulseTelemetry(
   const occupiedRooms = new Set<number>();
 
   if (liveSlotIndex !== null && currentDayIndex !== null) {
-    // Regular classes
+    // Regular and scheduled classes (including HEC Competency Tests & active makeups)
     const activeEntries = rawList
       ? rawList.e.filter((e) => e[0] === currentDayIndex && e[1] === liveSlotIndex)
-      : entries.filter((e) => e.day === currentDayIndex && e.slot === liveSlotIndex);
+      : at(currentDayIndex, liveSlotIndex);
 
     for (const item of activeEntries) {
       let bIdx: number, rIdx: number, tIdx: number, sIdx: number;
+      let isHec = false;
+      let hecTitle: string | undefined;
+
       if (Array.isArray(item)) {
         [, , bIdx, rIdx, tIdx, sIdx] = item;
       } else {
@@ -770,12 +775,14 @@ export function getCampusPulseTelemetry(
         rIdx = item.room;
         tIdx = item.teacher;
         sIdx = item.subject;
+        isHec = Boolean(item.isHecTest);
+        hecTitle = item.hecTitle;
       }
 
       const bName = rawList ? rawList.b[bIdx] : batches[bIdx] || "";
       const rName = rawList ? rawList.r[rIdx] : rooms[rIdx] || "";
       const tName = rawList ? rawList.t[tIdx] : teachers[tIdx] || "";
-      const sName = rawList ? rawList.s[sIdx] : subjects[sIdx] || "";
+      const sName = isHec && hecTitle ? hecTitle : (rawList ? rawList.s[sIdx] : subjects[sIdx] || "");
 
       // Check if this class is cancelled
       const cancellation = isClassCancelled(

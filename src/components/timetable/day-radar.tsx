@@ -283,10 +283,10 @@ export function DayRadar({ schedule, initialDay, onOpenClass }: DayRadarProps) {
               campusTime.minutes < slotInfo.from;
 
             const isCancelled = isClassCancelled(entry.day, entry.slot, entry.teacher, entry.batch, entry.room);
-            const subName = subjects[entry.subject] || "Course";
+            const subName = entry.isHecTest && entry.hecTitle ? entry.hecTitle : (subjects[entry.subject] || "Course");
             const roomName = entry.room >= 0 ? rooms[entry.room] : "Room TBA";
             const teacherName = entry.teacher >= 0 ? teachers[entry.teacher] : "Faculty TBA";
-            const batchName = entry.batch >= 0 ? batches[entry.batch] : "";
+            const batchName = entry.hecBatch || (entry.batch >= 0 ? batches[entry.batch] : "");
 
             return (
               <div
@@ -321,6 +321,10 @@ export function DayRadar({ schedule, initialDay, onOpenClass }: DayRadarProps) {
                     ) : isPast ? (
                       <span className="text-[10px] font-semibold text-muted-foreground flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-500" /> Done
+                      </span>
+                    ) : entry.isHecTest ? (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-600">
+                        📝 HEC TEST
                       </span>
                     ) : entry.isMakeup ? (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-600">
