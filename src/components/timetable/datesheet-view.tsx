@@ -24,18 +24,23 @@ import {
 import { useDesk } from "@/components/timetable/context";
 import {
   DATESHEET,
+  HEC_SCHEDULE,
   getExamTimeInfo,
+  getHecSessionTimeInfo,
   detectExamClashes,
   loadSavedRepeaterCourseIds,
   saveSavedRepeaterCourseIds,
   isDatesheetActive,
   downloadDatesheetIcsFile,
+  downloadHecIcsFile,
   type ExamEntry,
+  type HecSession,
 } from "@/lib/datesheet";
 import { ExportDatesheetImage } from "@/components/timetable/datesheet-image-modal";
 
 export function DatesheetView() {
   const { clock, now, goBack } = useDesk();
+  const [mainTab, setMainTab] = useState<"hec" | "midterms">("hec");
   const [selectedClass, setSelectedClass] = useState<string>("BCS-V");
   const [selectedDate, setSelectedDate] = useState<string>("all");
   const [search, setSearch] = useState<string>("");
@@ -43,6 +48,38 @@ export function DatesheetView() {
   const [repeaterExamIds, setRepeaterExamIds] = useState<number[]>(() =>
     loadSavedRepeaterCourseIds(),
   );
+
+  // HEC Schedule Filters
+  const [hecTypeFilter, setHecTypeFilter] = useState<"all" | "Test" | "Lab">("all");
+  const [hecVenueFilter, setHecVenueFilter] = useState<string>("all");
+  const [hecInstructorFilter, setHecInstructorFilter] = useState<string>("all");
+  const [hecSearch, setHecSearch] = useState<string>("");
+
+  const handleDownloadHecIcs = () => {
+    downloadHecIcsFile("cui-hec-competency-schedule.ics");
+  };
+
+  // Filter HEC Sessions
+  const displayedHecSessions = useMemo(() => {
+    const needle = hecSearch.trim().toLowerCase();
+    return HEC_SCHEDULE.sessions.filter((session) => {
+      if (hecTypeFilter !== "all" && session.type !== hecTypeFilter) return false;
+      if (hecVenueFilter !== "all" && session.venue !== hecVenueFilter) return false;
+      if (hecInstructorFilter !== "all" && session.instructor !== hecInstructorFilter) return false;
+      if (needle) {
+        const matchDate = session.date.includes(needle);
+        const matchDay = session.day.toLowerCase().includes(needle);
+        const matchTitle = session.title.toLowerCase().includes(needle);
+        const matchInst = session.instructor.toLowerCase().includes(needle);
+        const matchVenue = session.venue.toLowerCase().includes(needle);
+        const matchDesc = session.description.toLowerCase().includes(needle);
+        if (!matchDate && !matchDay && !matchTitle && !matchInst && !matchVenue && !matchDesc) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [hecTypeFilter, hecVenueFilter, hecInstructorFilter, hecSearch]);
 
   // Sync repeater course IDs to storage
   const handleAddRepeaterCourse = (examId: number) => {
@@ -135,52 +172,349 @@ export function DatesheetView() {
 
   return (
     <div className="page datesheet-page stack">
-      {/* Header Banner */}
-      <div className="datesheet-hero">
-        {/* Top Back & Cross Action Bar */}
-        <div className="view-header-row">
-          <button
-            type="button"
-            className="btn tap view-back-btn"
-            onClick={() => goBack("today")}
-            aria-label="Back to Timetable"
-          >
-            <ArrowLeft size={16} aria-hidden />
-            <span>Back to Timetable</span>
-          </button>
-          <button
-            type="button"
-            className="icon-btn tap view-close-btn"
-            onClick={() => goBack("today")}
-            aria-label="Close Date Sheet"
-            title="Close Date Sheet and return to timetable"
-          >
-            <X size={18} aria-hidden />
-          </button>
-        </div>
-
-        <div className="datesheet-hero-head">
-          <div className="datesheet-badge">
-            <CalendarDays size={16} aria-hidden />
-            <span>Official Examination Schedule · FA26</span>
-          </div>
-          <h1 className="page-title">Midterm Date Sheet</h1>
-          <p className="quiet">
-            Personalized exam timetable with repeater support, room allocations, and live countdowns.
-          </p>
-        </div>
-
-        {/* Rescheduled 4 Nov -> 12 Nov Banner */}
-        <div className="datesheet-notice-banner">
-          <AlertCircle size={18} aria-hidden />
-          <div>
-            <b>Important Schedule Adjustment:</b>
-            <span>
-              Papers originally scheduled for <b>4 November 2026</b> have been officially rescheduled to <b>12 November 2026</b>. Timings, halls, and rooms remain identical.
-            </span>
-          </div>
-        </div>
+      {/* Top Back & Cross Action Bar */}
+      <div className="view-header-row">
+        <button
+          type="button"
+          className="btn tap view-back-btn"
+          onClick={() => goBack("today")}
+          aria-label="Back to Timetable"
+        >
+          <ArrowLeft size={16} aria-hidden />
+          <span>Back to Timetable</span>
+        </button>
+        <button
+          type="button"
+          className="icon-btn tap view-close-btn"
+          onClick={() => goBack("today")}
+          aria-label="Close Date Sheet"
+          title="Close Date Sheet and return to timetable"
+        >
+          <X size={18} aria-hidden />
+        </button>
       </div>
+
+      {/* Main Mode Selector: HEC vs Midterms */}
+      <div className="hec-main-tabs-wrap" role="tablist" aria-label="Schedule type selection">
+        <button
+          type="button"
+          className={`hec-main-tab-btn ${mainTab === "hec" ? "active" : ""}`}
+          onClick={() => setMainTab("hec")}
+          role="tab"
+          aria-selected={mainTab === "hec"}
+        >
+          <span className="hec-tab-pill-icon">
+            <GraduationCap size={18} aria-hidden />
+          </span>
+          <div className="hec-tab-text-group">
+            <span className="hec-tab-label-row">
+              <b>HEC Competency Test Schedule</b>
+              <span className="hec-active-pulse-badge">Active</span>
+            </span>
+            <span className="hec-tab-sublabel">Nov 24, 2026 – Jan 21, 2027 · 21 Sessions</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          className={`hec-main-tab-btn ${mainTab === "midterms" ? "active" : ""}`}
+          onClick={() => setMainTab("midterms")}
+          role="tab"
+          aria-selected={mainTab === "midterms"}
+        >
+          <span className="hec-tab-pill-icon">
+            <CalendarDays size={18} aria-hidden />
+          </span>
+          <div className="hec-tab-text-group">
+            <span className="hec-tab-label-row">
+              <b>Midterm Examination Date Sheet</b>
+              <span className="hec-archive-badge">Archive</span>
+            </span>
+            <span className="hec-tab-sublabel">Fall 2026 Midterms · Concluded</span>
+          </div>
+        </button>
+      </div>
+
+      {mainTab === "hec" ? (
+        /* ============================================================ */
+        /* HEC COMPETENCY TEST SCHEDULE VIEW                            */
+        /* ============================================================ */
+        <div className="hec-view-container stack">
+          {/* Header Banner */}
+          <div className="datesheet-hero hec-hero">
+            <div className="datesheet-hero-head">
+              <div className="datesheet-badge hec-badge">
+                <Sparkles size={16} aria-hidden />
+                <span>HEC Undergraduate Competency Test (UCT) Preparation</span>
+              </div>
+              <h1 className="page-title">HEC Competency Test &amp; Lab Schedule</h1>
+              <p className="quiet">
+                Weekly mock examinations and hands-on laboratory sessions to prepare undergraduate students for the HEC Competency Test.
+              </p>
+            </div>
+
+            {/* Weekly Structure Overview */}
+            <div className="hec-weekly-schedule-grid">
+              <div className="hec-schedule-rule-card test-rule">
+                <div className="hec-rule-header">
+                  <span className="hec-type-pill test">📝 Mock Test</span>
+                  <span className="hec-rule-day">Every Tuesday</span>
+                </div>
+                <div className="hec-rule-time">
+                  <Clock size={15} aria-hidden />
+                  <b>10:00 AM – 11:30 AM</b>
+                </div>
+                <div className="hec-rule-meta">
+                  <div className="hec-rule-line">
+                    <MapPin size={14} aria-hidden />
+                    <span><b>Venues:</b> CS C.Lab 2 &amp; CS C.Lab 4</span>
+                  </div>
+                  <div className="hec-rule-line">
+                    <UserCheck size={14} aria-hidden />
+                    <span><b>Supervised by:</b> Dr Fahad &amp; Mr. Waseem</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="hec-schedule-rule-card lab-rule">
+                <div className="hec-rule-header">
+                  <span className="hec-type-pill lab">🔬 Hands-on Lab</span>
+                  <span className="hec-rule-day">Every Wednesday</span>
+                </div>
+                <div className="hec-rule-time">
+                  <Clock size={15} aria-hidden />
+                  <b>11:30 AM – 1:15 PM</b>
+                </div>
+                <div className="hec-rule-meta">
+                  <div className="hec-rule-line">
+                    <MapPin size={14} aria-hidden />
+                    <span><b>Venue:</b> CS C.Lab 3</span>
+                  </div>
+                  <div className="hec-rule-line">
+                    <UserCheck size={14} aria-hidden />
+                    <span><b>Conducted by:</b> Mr. Umar Zia</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="hec-schedule-rule-card lab-rule">
+                <div className="hec-rule-header">
+                  <span className="hec-type-pill lab">💻 Hands-on Lab</span>
+                  <span className="hec-rule-day">Every Thursday</span>
+                </div>
+                <div className="hec-rule-time">
+                  <Clock size={15} aria-hidden />
+                  <b>11:30 AM – 1:15 PM</b>
+                </div>
+                <div className="hec-rule-meta">
+                  <div className="hec-rule-line">
+                    <MapPin size={14} aria-hidden />
+                    <span><b>Venue:</b> CS C.Lab 3</span>
+                  </div>
+                  <div className="hec-rule-line">
+                    <UserCheck size={14} aria-hidden />
+                    <span><b>Conducted by:</b> Ms Noor (Nov–Dec) &amp; Ms Munazza (Dec–Jan)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Action and Filter Controls */}
+          <div className="datesheet-controls stack">
+            <div className="hec-controls-top-row">
+              <div className="hec-quick-filters">
+                <button
+                  type="button"
+                  className={`hec-chip-btn ${hecTypeFilter === "all" ? "active" : ""}`}
+                  onClick={() => setHecTypeFilter("all")}
+                >
+                  All Sessions ({HEC_SCHEDULE.sessions.length})
+                </button>
+                <button
+                  type="button"
+                  className={`hec-chip-btn ${hecTypeFilter === "Test" ? "active" : ""}`}
+                  onClick={() => setHecTypeFilter("Test")}
+                >
+                  📝 Mock Tests (7)
+                </button>
+                <button
+                  type="button"
+                  className={`hec-chip-btn ${hecTypeFilter === "Lab" ? "active" : ""}`}
+                  onClick={() => setHecTypeFilter("Lab")}
+                >
+                  🔬 Prep Labs (14)
+                </button>
+              </div>
+
+              <div className="datesheet-action-buttons">
+                <button
+                  type="button"
+                  className="btn tap datesheet-ics-btn"
+                  onClick={handleDownloadHecIcs}
+                  title="Export full HEC test and lab schedule to Google Calendar / Phone Calendar"
+                >
+                  <Calendar size={16} aria-hidden />
+                  <span>Calendar (.ics)</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="btn tap datesheet-print-btn"
+                  onClick={handlePrint}
+                  title="Print HEC Test Schedule or Save as PDF"
+                >
+                  <Printer size={16} aria-hidden />
+                  <span>Print Schedule / PDF</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Dropdown Filters and Search */}
+            <div className="hec-filters-row">
+              <label className="hec-select-picker">
+                <span className="field-label fine">
+                  <MapPin size={13} aria-hidden />
+                  Filter by Venue
+                </span>
+                <select
+                  className="select sm"
+                  value={hecVenueFilter}
+                  onChange={(e) => setHecVenueFilter(e.target.value)}
+                >
+                  <option value="all">All Venues (Labs 2, 3 &amp; 4)</option>
+                  <option value="Lab 2 & Lab 4">Lab 2 &amp; Lab 4 (Tests)</option>
+                  <option value="Lab 3">Lab 3 (Labs)</option>
+                </select>
+              </label>
+
+              <label className="hec-select-picker">
+                <span className="field-label fine">
+                  <UserCheck size={13} aria-hidden />
+                  Filter by Faculty
+                </span>
+                <select
+                  className="select sm"
+                  value={hecInstructorFilter}
+                  onChange={(e) => setHecInstructorFilter(e.target.value)}
+                >
+                  <option value="all">All Faculty</option>
+                  <option value="Dr Fahad / Mr. Waseem">Dr Fahad / Mr. Waseem</option>
+                  <option value="Mr. Umar Zia">Mr. Umar Zia</option>
+                  <option value="Ms Noor">Ms Noor</option>
+                  <option value="Ms Munazza">Ms Munazza</option>
+                </select>
+              </label>
+
+              <div className="office-search-wrap hec-search-wrap">
+                <Search size={16} aria-hidden />
+                <input
+                  type="search"
+                  className="input office-search-input"
+                  placeholder="Search date, day, teacher, or venue…"
+                  value={hecSearch}
+                  onChange={(e) => setHecSearch(e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Session Cards Grid */}
+          <div className="datesheet-cards-grid hec-cards-grid">
+            {displayedHecSessions.length === 0 ? (
+              <div className="empty-state stack">
+                <Calendar size={32} aria-hidden />
+                <h3>No HEC sessions match your filters</h3>
+                <p className="quiet">
+                  Try clearing the search query or selecting "All Sessions".
+                </p>
+              </div>
+            ) : (
+              displayedHecSessions.map((session) => {
+                const timeInfo = getHecSessionTimeInfo(session, now || new Date());
+                const isTest = session.type === "Test";
+
+                return (
+                  <div
+                    key={session.id}
+                    className={`datesheet-card hec-session-card ${timeInfo.status === "completed" ? "completed" : ""} ${
+                      timeInfo.status === "in_progress" ? "in-progress" : ""
+                    }`}
+                  >
+                    <div className="datesheet-card-top">
+                      <div className="datesheet-date-badge">
+                        <Calendar size={14} aria-hidden />
+                        <b>{session.day}, {session.date}</b>
+                      </div>
+
+                      <div className="datesheet-status-pill-wrap">
+                        <span className={`hec-type-chip ${isTest ? "type-test" : "type-lab"}`}>
+                          {isTest ? "📝 Mock Test" : "🔬 Prep Lab"}
+                        </span>
+                        <span className={`exam-status-pill ${timeInfo.status}`}>
+                          {timeInfo.badgeLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="datesheet-course-info">
+                      <span className="fine quiet" style={{ fontWeight: 600 }}>
+                        {session.week} · {session.time}
+                      </span>
+                      <h3 className="datesheet-course-title" style={{ marginTop: 2, marginBottom: 4 }}>
+                        {session.title}
+                      </h3>
+                      <p className="fine quiet" style={{ margin: 0 }}>
+                        {session.description}
+                      </p>
+                    </div>
+
+                    <div className="datesheet-room-strip" style={{ marginTop: "auto" }}>
+                      <div className="datesheet-room-badge" title="Lab Venue">
+                        <MapPin size={14} aria-hidden />
+                        <span>Venue: <b>{session.venue}</b></span>
+                      </div>
+
+                      <div className="datesheet-instructor-badge" title="Supervising Faculty">
+                        <UserCheck size={14} aria-hidden />
+                        <span>Faculty: <b>{session.instructor}</b></span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      ) : (
+        /* ============================================================ */
+        /* MIDTERM DATE SHEET (ARCHIVE) VIEW                            */
+        /* ============================================================ */
+        <div className="midterm-view-container stack">
+          {/* Header Banner */}
+          <div className="datesheet-hero">
+            <div className="datesheet-hero-head">
+              <div className="datesheet-badge">
+                <CalendarDays size={16} aria-hidden />
+                <span>Examination Archive · Fall 2026 Midterms</span>
+              </div>
+              <h1 className="page-title">Midterm Date Sheet</h1>
+              <p className="quiet">
+                Archived midterm examination schedule with repeater course selector, clash detection, and room allocations.
+              </p>
+            </div>
+
+            {/* Rescheduled 4 Nov -> 12 Nov Banner */}
+            <div className="datesheet-notice-banner">
+              <AlertCircle size={18} aria-hidden />
+              <div>
+                <b>Important Schedule Adjustment:</b>
+                <span>
+                  Papers originally scheduled for <b>4 November 2026</b> have been officially rescheduled to <b>12 November 2026</b>. Timings, halls, and rooms remain identical.
+                </span>
+              </div>
+            </div>
+          </div>
 
       {/* Clash Alert Banner */}
       {clashes.length > 0 && (
@@ -467,6 +801,8 @@ export function DatesheetView() {
           </tbody>
         </table>
       </div>
+    </div>
+  )}
 
       {/* Bottom Back to Timetable Button */}
       <div className="datesheet-bottom-back-row">

@@ -548,6 +548,39 @@ export function TeacherMessagesView() {
         </div>
       </div>
 
+      {/* Official HEC Competency Test Announcement */}
+      <div
+        className="campus-global-notice info"
+        role="status"
+        style={{
+          borderRadius: "var(--r-md)",
+          background: "color-mix(in srgb, #8b5cf6 14%, var(--c-paper))",
+          borderColor: "color-mix(in srgb, #8b5cf6 30%, transparent)",
+          color: "var(--c-ink)",
+          display: "flex",
+          alignItems: "center",
+          gap: "0.75rem",
+          padding: "0.85rem 1.15rem",
+        }}
+      >
+        <Sparkles size={18} color="#8b5cf6" aria-hidden />
+        <div style={{ flex: 1, fontSize: "0.86rem" }}>
+          <strong style={{ color: "#7c3aed" }}>HEC Competency Test Preparation Schedule Active</strong>
+          <p style={{ margin: "2px 0 0 0", color: "var(--c-muted)" }}>
+            Tuesday Mock Tests (10:00 – 11:30 AM in Labs 2 &amp; 4) and Wednesday/Thursday Hands-on Labs (11:30 AM – 1:15 PM in Lab 3) running Nov 24, 2026 – Jan 21, 2027.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn sm tap"
+          onClick={() => setView("datesheet")}
+          style={{ whiteSpace: "nowrap" }}
+        >
+          <span>View Schedule</span>
+          <ArrowUpRight size={14} aria-hidden />
+        </button>
+      </div>
+
       {cloudPersistent === false && (
         <div
           className="campus-global-notice warning"

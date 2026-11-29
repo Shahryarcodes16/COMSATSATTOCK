@@ -71,6 +71,7 @@ import {
   settleClassCancellation,
   getClassCancellations,
 } from "@/lib/campus-pulse";
+import { HEC_SCHEDULE, getHecSessionTimeInfo, type HecSession } from "@/lib/datesheet";
 
 export function FacultyWorkspaceView({
   activeSection,
@@ -186,6 +187,22 @@ export function FacultyWorkspaceView({
       (c) => c.status === "active" && c.teacher === teacherId,
     );
   }, [teacherId, cancellationsRevision]);
+
+  // Check if current faculty has assigned HEC Competency Test / Lab duties
+  const hecAssignedSessions = useMemo(() => {
+    if (!teacherName) return [];
+    const tLower = teacherName.toLowerCase();
+    return HEC_SCHEDULE.sessions.filter((s) => {
+      const instLower = s.instructor.toLowerCase();
+      if (tLower.includes("fahad") && instLower.includes("fahad")) return true;
+      if (tLower.includes("waseem") && instLower.includes("waseem")) return true;
+      if (tLower.includes("umar") && instLower.includes("umar")) return true;
+      if (tLower.includes("zia") && instLower.includes("zia")) return true;
+      if (tLower.includes("noor") && instLower.includes("noor")) return true;
+      if (tLower.includes("munazza") && instLower.includes("munazza")) return true;
+      return false;
+    });
+  }, [teacherName]);
 
   // Classes for the selected day in Today's tab
   const todayDayClasses = useMemo(() => {
@@ -495,6 +512,67 @@ export function FacultyWorkspaceView({
           </button>
         </div>
       </section>
+
+      {/* Assigned HEC Competency Test & Lab Duties Card */}
+      {hecAssignedSessions.length > 0 && (
+        <section
+          className="campus-global-notice info"
+          style={{
+            borderRadius: "var(--r-md)",
+            background: "linear-gradient(135deg, color-mix(in srgb, #8b5cf6 16%, var(--c-paper)), var(--c-paper))",
+            border: "1.5px solid color-mix(in srgb, #8b5cf6 35%, transparent)",
+            padding: "1rem 1.25rem",
+            display: "flex",
+            alignItems: "flex-start",
+            gap: "0.85rem",
+            marginTop: "0.5rem",
+          }}
+        >
+          <Sparkles size={22} color="#8b5cf6" style={{ marginTop: 2, flexShrink: 0 }} aria-hidden />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+              <strong style={{ fontSize: "0.95rem", color: "#7c3aed" }}>
+                Assigned HEC Competency Test &amp; Lab Duties ({hecAssignedSessions.length} Sessions)
+              </strong>
+              <span className="hec-type-chip type-test">Official Allocation</span>
+            </div>
+            <p style={{ margin: "4px 0 8px 0", fontSize: "0.84rem", color: "var(--c-muted)" }}>
+              You are assigned as invigilator/conductor for HEC Undergraduate Competency Test preparation.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+              {hecAssignedSessions.slice(0, 4).map((s) => (
+                <span
+                  key={s.id}
+                  style={{
+                    fontSize: "0.75rem",
+                    padding: "0.2rem 0.55rem",
+                    borderRadius: "999px",
+                    background: "var(--c-paper)",
+                    border: "1px solid var(--c-line)",
+                    color: "var(--c-ink)",
+                  }}
+                >
+                  📅 <b>{s.day.slice(0, 3)} {s.date.slice(5)}</b> · {s.time} ({s.venue})
+                </span>
+              ))}
+              {hecAssignedSessions.length > 4 && (
+                <span style={{ fontSize: "0.75rem", alignSelf: "center", color: "var(--c-muted)" }}>
+                  +{hecAssignedSessions.length - 4} more
+                </span>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn sm tap"
+            onClick={() => setView("datesheet")}
+            style={{ whiteSpace: "nowrap", alignSelf: "center" }}
+          >
+            <span>View Full Schedule</span>
+            <ExternalLink size={14} aria-hidden />
+          </button>
+        </section>
+      )}
 
       {/* Booking Success Toast Banner */}
       {bookingSuccessNotice && (

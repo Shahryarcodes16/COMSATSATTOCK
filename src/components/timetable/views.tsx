@@ -457,15 +457,15 @@ export function TodayView() {
       </div>
 
       {isDatesheetActive(now) && (
-        <section className="datesheet-today-banner" aria-label="Midterm Examination Notice">
+        <section className="datesheet-today-banner" aria-label="HEC Competency Test Schedule Notice">
           <div className="datesheet-today-banner-content">
             <span className="datesheet-today-tag">
               <CalendarDays size={14} aria-hidden />
-              FA26 MIDTERM EXAMINATIONS
+              HEC COMPETENCY TEST PREPARATION · ACTIVE
             </span>
-            <h3>Midterm Date Sheet is Live</h3>
+            <h3>HEC Competency Test &amp; Preparation Schedule</h3>
             <p>
-              Examinations run from <b>5 Nov to 12 Nov 2026</b> (4 Nov papers shifted to 12 Nov). View your personalized schedule, exam rooms, timings, and repeater clash detection.
+              Weekly Mock Tests every <b>Tuesday (10:00 – 11:30 AM in Labs 2 &amp; 4)</b> and Preparation Labs every <b>Wednesday &amp; Thursday (11:30 AM – 1:15 PM in Lab 3)</b> running through <b>21 January 2027</b>.
             </p>
           </div>
           <button
@@ -473,7 +473,7 @@ export function TodayView() {
             className="btn solid tap datesheet-today-banner-btn"
             onClick={() => setView("datesheet")}
           >
-            <span>View Date Sheet</span>
+            <span>View Schedule</span>
             <ArrowUpRight size={16} aria-hidden />
           </button>
         </section>

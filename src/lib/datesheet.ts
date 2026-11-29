@@ -1,5 +1,45 @@
 import datesheetData from "@/data/midterm-datesheet.json";
+import hecData from "@/data/hec-competency-schedule.json";
 import { getCampusMinutes } from "@/lib/schedule";
+
+export interface HecSession {
+  id: number;
+  date: string;
+  day: string;
+  rawTime: string;
+  time: string;
+  startTime: string;
+  endTime: string;
+  type: "Test" | "Lab";
+  venue: string;
+  rooms: string[];
+  instructor: string;
+  title: string;
+  week: string;
+  description: string;
+}
+
+export interface HecSchedulePayload {
+  title: string;
+  shortTitle: string;
+  term: string;
+  active: boolean;
+  startDate: string;
+  endDate: string;
+  expirationIso: string;
+  notice: string;
+  venues: Array<{
+    name: string;
+    type: string;
+    slots: string;
+    invigilators?: string;
+    instructors?: string;
+  }>;
+  instructors: string[];
+  sessions: HecSession[];
+}
+
+export const HEC_SCHEDULE: HecSchedulePayload = hecData as HecSchedulePayload;
 
 export interface ExamEntry {
   id: number;
@@ -35,15 +75,24 @@ export const DATESHEET: DatesheetPayload = datesheetData as DatesheetPayload;
 const REPEATER_STORAGE_KEY = "cui_datesheet_repeater_exams_v1";
 
 /**
- * Returns whether the midterm datesheet is currently active.
- * Returns false once explicitly disabled (papers completed) or past expirationIso.
+ * Returns whether any examination / competency schedule is currently active.
+ * Checks both HEC Competency Test schedule (active through Jan 21, 2027)
+ * and regular semester examination date sheets.
  */
 export function isDatesheetActive(now?: Date | null): boolean {
   try {
-    if (DATESHEET.active === false) return false;
     const current = now ?? new Date();
-    const expireTime = new Date(DATESHEET.expirationIso).getTime();
-    return current.getTime() < expireTime;
+    // 1. Check HEC Competency Schedule
+    if (HEC_SCHEDULE.active !== false) {
+      const hecExpire = new Date(HEC_SCHEDULE.expirationIso).getTime();
+      if (current.getTime() < hecExpire) return true;
+    }
+    // 2. Check Semester Datesheet
+    if (DATESHEET.active !== false) {
+      const expireTime = new Date(DATESHEET.expirationIso).getTime();
+      if (current.getTime() < expireTime) return true;
+    }
+    return false;
   } catch {
     return false;
   }
@@ -56,6 +105,145 @@ export interface ExamTimeInfo {
   badgeLabel: string;
   timeRemaining: string;
   isToday: boolean;
+}
+
+/**
+ * Computes live countdown, completion status, and time remaining for a HEC Competency session
+ */
+export function getHecSessionTimeInfo(session: HecSession, now?: Date | null): ExamTimeInfo {
+  const currentTime = now ?? new Date();
+  const [sRaw, eRaw] = session.rawTime.split("-");
+  const sHour = parseInt(sRaw.slice(0, 2), 10);
+  const sMin = parseInt(sRaw.slice(2, 4), 10);
+  const eHour = parseInt(eRaw.slice(0, 2), 10);
+  const eMin = parseInt(eRaw.slice(2, 4), 10);
+
+  const startIso = `${session.date}T${String(sHour).padStart(2, "0")}:${String(sMin).padStart(2, "0")}:00+05:00`;
+  const endIso = `${session.date}T${String(eHour).padStart(2, "0")}:${String(eMin).padStart(2, "0")}:00+05:00`;
+
+  const sessionStart = new Date(startIso).getTime();
+  const sessionEnd = new Date(endIso).getTime();
+  const current = currentTime.getTime();
+
+  const todayIso = currentTime.toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+  const isToday = todayIso === session.date;
+
+  if (current >= sessionEnd) {
+    return {
+      status: "completed",
+      badgeLabel: "Concluded ✔️",
+      timeRemaining: "Session concluded",
+      isToday,
+    };
+  }
+
+  if (current >= sessionStart && current < sessionEnd) {
+    const minsLeft = Math.round((sessionEnd - current) / 60000);
+    return {
+      status: "in_progress",
+      badgeLabel: "In Progress 📝",
+      timeRemaining: `${minsLeft} min${minsLeft === 1 ? "" : "s"} left`,
+      isToday: true,
+    };
+  }
+
+  const msDiff = sessionStart - current;
+  const daysDiff = Math.floor(msDiff / (1000 * 60 * 60 * 24));
+  const hoursDiff = Math.floor((msDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minsDiff = Math.floor((msDiff % (1000 * 60 * 60)) / (1000 * 60));
+
+  let timeRemaining = "";
+  if (daysDiff > 0) {
+    timeRemaining = `in ${daysDiff}d ${hoursDiff}h`;
+  } else if (hoursDiff > 0) {
+    timeRemaining = `in ${hoursDiff}h ${minsDiff}m`;
+  } else {
+    timeRemaining = `in ${minsDiff} mins`;
+  }
+
+  return {
+    status: isToday ? "today" : "upcoming",
+    badgeLabel: isToday ? "Today!" : `In ${daysDiff} day${daysDiff === 1 ? "" : "s"}`,
+    timeRemaining,
+    isToday,
+  };
+}
+
+/**
+ * Returns the immediately next upcoming or active HEC session
+ */
+export function getNextUpcomingHecSession(now?: Date | null): HecSession | null {
+  const current = (now ?? new Date()).getTime();
+  for (const s of HEC_SCHEDULE.sessions) {
+    const [, eRaw] = s.rawTime.split("-");
+    const eH = parseInt(eRaw.slice(0, 2), 10);
+    const eM = parseInt(eRaw.slice(2, 4), 10);
+    const endIso = `${s.date}T${String(eH).padStart(2, "0")}:${String(eM).padStart(2, "0")}:00+05:00`;
+    if (new Date(endIso).getTime() > current) {
+      return s;
+    }
+  }
+  return null;
+}
+
+/**
+ * Generates an iCalendar (.ics) string for HEC Competency Test sessions
+ */
+export function generateHecIcs(calendarTitle = "CUI Attock HEC Competency Test Schedule"): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//COMSATS University Islamabad Attock//HEC Competency Schedule//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:${calendarTitle}`,
+    "X-WR-TIMEZONE:Asia/Karachi",
+  ];
+
+  for (let i = 0; i < HEC_SCHEDULE.sessions.length; i++) {
+    const s = HEC_SCHEDULE.sessions[i];
+    const [y, m, d] = s.date.split("-").map(Number);
+    const [sRaw, eRaw] = s.rawTime.split("-");
+    const sH = parseInt(sRaw.slice(0, 2), 10);
+    const sM = parseInt(sRaw.slice(2, 4), 10);
+    const eH = parseInt(eRaw.slice(0, 2), 10);
+    const eM = parseInt(eRaw.slice(2, 4), 10);
+
+    const startStr = `${y}${pad(m)}${pad(d)}T${pad(sH)}${pad(sM)}00`;
+    const endStr = `${y}${pad(m)}${pad(d)}T${pad(eH)}${pad(eM)}00`;
+
+    ics.push("BEGIN:VEVENT");
+    ics.push(`UID:hec-uct-${s.id}-${s.date}@cuiatk.edu.pk`);
+    ics.push(`DTSTAMP:20261124T000000Z`);
+    ics.push(`DTSTART;TZID=Asia/Karachi:${startStr}`);
+    ics.push(`DTEND;TZID=Asia/Karachi:${endStr}`);
+    ics.push(`SUMMARY:${s.title} (${s.type})`);
+    ics.push(`LOCATION:${s.venue}`);
+    ics.push(`DESCRIPTION:${s.title}\\nVenue: ${s.venue}\\nInstructor/Invigilator: ${s.instructor}\\nTime: ${s.time}\\n${s.description}`);
+    ics.push("BEGIN:VALARM");
+    ics.push("ACTION:DISPLAY");
+    ics.push(`DESCRIPTION:Upcoming HEC Test/Lab: ${s.title} in ${s.venue}`);
+    ics.push("TRIGGER:-PT60M");
+    ics.push("END:VALARM");
+    ics.push("END:VEVENT");
+  }
+
+  ics.push("END:VCALENDAR");
+  return ics.join("\r\n");
+}
+
+export function downloadHecIcsFile(filename = "cui-hec-competency-schedule.ics"): void {
+  const content = generateHecIcs();
+  const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 /**

@@ -6199,6 +6199,312 @@
 }
 
 /* ==========================================================================
+   HEC Undergraduate Competency Test (UCT) Schedule Styles
+   ========================================================================== */
+
+.hec-main-tabs-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.hec-main-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.15rem;
+  background: var(--c-paper);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-md);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.hec-main-tab-btn:hover {
+  border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-line));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.hec-main-tab-btn.active {
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 8%, var(--c-paper));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-accent) 25%, transparent), var(--shadow);
+}
+
+.hec-tab-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--c-accent) 15%, transparent);
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+.hec-main-tab-btn.active .hec-tab-pill-icon {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.hec-tab-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.hec-tab-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.hec-tab-sublabel {
+  font-size: 0.78rem;
+  color: var(--c-muted);
+}
+
+.hec-active-pulse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #10b981 18%, transparent);
+  color: #059669;
+  border: 1px solid color-mix(in srgb, #10b981 35%, transparent);
+}
+
+.hec-archive-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-muted) 16%, transparent);
+  color: var(--c-muted);
+}
+
+/* HEC Hero Banner */
+.hec-hero {
+  border-left: 4px solid #8b5cf6 !important;
+  background: linear-gradient(135deg, color-mix(in srgb, #8b5cf6 8%, var(--c-paper)), var(--c-paper)) !important;
+}
+
+.hec-badge {
+  background: color-mix(in srgb, #8b5cf6 16%, transparent) !important;
+  color: #7c3aed !important;
+  border-color: color-mix(in srgb, #8b5cf6 30%, transparent) !important;
+}
+
+/* Weekly Schedule Overview 3-Card Grid */
+.hec-weekly-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.hec-schedule-rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.95rem;
+  background: var(--c-canvas);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.hec-schedule-rule-card.test-rule {
+  border-top: 3px solid #8b5cf6;
+}
+
+.hec-schedule-rule-card.lab-rule {
+  border-top: 3px solid #06b6d4;
+}
+
+.hec-rule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.hec-type-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.hec-type-pill.test {
+  background: color-mix(in srgb, #8b5cf6 18%, transparent);
+  color: #6d28d9;
+}
+
+.hec-type-pill.lab {
+  background: color-mix(in srgb, #06b6d4 18%, transparent);
+  color: #0e7490;
+}
+
+.hec-rule-day {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.hec-rule-time {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--c-ink);
+}
+
+.hec-rule-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--c-muted);
+  border-top: 1px dashed var(--c-line);
+  padding-top: 0.5rem;
+}
+
+.hec-rule-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hec-rule-line svg {
+  color: var(--c-muted);
+  flex-shrink: 0;
+}
+
+/* Controls & Filter Bar */
+.hec-controls-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hec-quick-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.hec-chip-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  color: var(--c-ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hec-chip-btn:hover {
+  border-color: var(--c-accent);
+}
+
+.hec-chip-btn.active {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-color: var(--c-accent);
+}
+
+.hec-filters-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.hec-select-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 190px;
+}
+
+.hec-search-wrap {
+  flex: 1;
+  min-width: 240px;
+}
+
+/* Session Cards */
+.hec-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1rem;
+}
+
+.hec-session-card {
+  position: relative;
+  border-left: 3.5px solid var(--c-accent);
+}
+
+.hec-session-card.in-progress {
+  border-left-color: #10b981;
+}
+
+.hec-session-card.completed {
+  border-left-color: var(--c-muted);
+  opacity: 0.75;
+}
+
+.hec-type-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+
+.hec-type-chip.type-test {
+  background: color-mix(in srgb, #8b5cf6 18%, transparent);
+  color: #7c3aed;
+}
+
+.hec-type-chip.type-lab {
+  background: color-mix(in srgb, #06b6d4 18%, transparent);
+  color: #0891b2;
+}
+
+@media (max-width: 640px) {
+  .hec-main-tabs-wrap {
+    grid-template-columns: 1fr;
+  }
+  .hec-weekly-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+  .hec-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Campus Global Notice & Broadcast Announcement Styles
    ========================================================================== */
 

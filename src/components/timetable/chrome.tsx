@@ -285,17 +285,17 @@ export function Sidebar() {
         <div className="datesheet-sidebar-card">
           <div className="datesheet-sidebar-badge-row">
             <span className="datesheet-live-dot" />
-            <span className="datesheet-badge-text">FA26 MIDTERMS</span>
+            <span className="datesheet-badge-text">HEC COMPETENCY</span>
           </div>
-          <p className="datesheet-sidebar-title">Midterm Date Sheet</p>
-          <p className="datesheet-sidebar-desc">Nov 5 – Nov 12 (4 Nov shifted)</p>
+          <p className="datesheet-sidebar-title">HEC Test Schedule</p>
+          <p className="datesheet-sidebar-desc">Nov 24 – Jan 21 (Labs 2, 3 &amp; 4)</p>
           <button
             type="button"
             className={`btn tap datesheet-sidebar-btn ${view === "datesheet" ? "solid" : ""}`}
             onClick={() => setView("datesheet")}
           >
             <CalendarDays size={14} aria-hidden />
-            <span>{view === "datesheet" ? "Viewing Datesheet" : "Open Schedule"}</span>
+            <span>{view === "datesheet" ? "Viewing Schedule" : "Open Schedule"}</span>
           </button>
         </div>
       )}
@@ -372,22 +372,22 @@ export function Topbar() {
         </div>
       </div>
       <div className="topbar-actions">
-        {/* Datesheet quick pill button */}
+        {/* Datesheet / HEC Test quick pill button */}
         {datesheetActive && (
           <button
             type="button"
             className={`datesheet-topbar-pill tap ${view === "datesheet" ? "on" : ""}`}
             onClick={() => (view === "datesheet" ? goBack("today") : setView("datesheet"))}
-            title={view === "datesheet" ? "Close Datesheet and return" : "Open Midterm Examination Date Sheet"}
+            title={view === "datesheet" ? "Close Test Schedule and return" : "Open HEC Competency Test Schedule"}
           >
             <span className="datesheet-pill-dot" />
-            <span className="datesheet-pill-title">Date Sheet</span>
+            <span className="datesheet-pill-title">HEC Test</span>
             {view === "datesheet" ? (
               <span className="datesheet-pill-badge" style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
                 <X size={12} /> Close
               </span>
             ) : (
-              <span className="datesheet-pill-badge">Nov 5–12</span>
+              <span className="datesheet-pill-badge">Nov 24–Jan 21</span>
             )}
           </button>
         )}
