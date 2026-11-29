@@ -51,8 +51,6 @@ export function DatesheetView() {
 
   // HEC Schedule Filters
   const [hecBatchFilter, setHecBatchFilter] = useState<"all" | "CS-7" | "AI-7" | "SE-7">("all");
-  const [hecVenueFilter, setHecVenueFilter] = useState<string>("all");
-  const [hecInstructorFilter, setHecInstructorFilter] = useState<string>("all");
   const [hecSearch, setHecSearch] = useState<string>("");
 
   const handleDownloadHecIcs = () => {
@@ -64,8 +62,6 @@ export function DatesheetView() {
     const needle = hecSearch.trim().toLowerCase();
     return HEC_SCHEDULE.sessions.filter((session) => {
       if (hecBatchFilter !== "all" && session.targetBatch !== hecBatchFilter) return false;
-      if (hecVenueFilter !== "all" && session.venue !== hecVenueFilter) return false;
-      if (hecInstructorFilter !== "all" && session.instructor !== hecInstructorFilter) return false;
       if (needle) {
         const matchBatch = session.targetBatch.toLowerCase().includes(needle);
         const matchFull = (session.batchFull || "").toLowerCase().includes(needle);
@@ -92,7 +88,7 @@ export function DatesheetView() {
       }
       return true;
     });
-  }, [hecBatchFilter, hecVenueFilter, hecInstructorFilter, hecSearch]);
+  }, [hecBatchFilter, hecSearch]);
 
   // Sync repeater course IDs to storage
   const handleAddRepeaterCourse = (examId: number) => {
@@ -402,42 +398,8 @@ export function DatesheetView() {
               </div>
             </div>
 
-            {/* Dropdown Filters and Search */}
-            <div className="hec-filters-row">
-              <label className="hec-select-picker">
-                <span className="field-label fine">
-                  <MapPin size={13} aria-hidden />
-                  Filter by Venue
-                </span>
-                <select
-                  className="select sm"
-                  value={hecVenueFilter}
-                  onChange={(e) => setHecVenueFilter(e.target.value)}
-                >
-                  <option value="all">All Venues (Labs 2, 3 &amp; 4)</option>
-                  <option value="Lab 2 & Lab 4">Lab 2 &amp; Lab 4 (CS-7 Tests)</option>
-                  <option value="Lab 3">Lab 3 (AI-7 &amp; SE-7 Tests)</option>
-                </select>
-              </label>
-
-              <label className="hec-select-picker">
-                <span className="field-label fine">
-                  <UserCheck size={13} aria-hidden />
-                  Filter by Faculty
-                </span>
-                <select
-                  className="select sm"
-                  value={hecInstructorFilter}
-                  onChange={(e) => setHecInstructorFilter(e.target.value)}
-                >
-                  <option value="all">All Faculty</option>
-                  <option value="Dr Fahad / Mr. Waseem">Dr Fahad / Mr. Waseem (CS-7)</option>
-                  <option value="Mr. Umar Zia">Mr. Umar Zia (AI-7)</option>
-                  <option value="Ms Noor">Ms Noor (SE-7 Nov–Dec)</option>
-                  <option value="Ms Munazza">Ms Munazza (SE-7 Dec–Jan)</option>
-                </select>
-              </label>
-
+            {/* Search Bar */}
+            <div className="hec-search-bar-row">
               <div className="office-search-wrap hec-search-wrap">
                 <Search size={16} aria-hidden />
                 <input
