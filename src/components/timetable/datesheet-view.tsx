@@ -258,7 +258,7 @@ export function DatesheetView() {
               </div>
               <h1 className="page-title">HEC Competency Test &amp; Lab Schedule</h1>
               <p className="quiet">
-                Weekly mock examinations and hands-on laboratory sessions to prepare undergraduate students for the HEC Competency Test.
+                Weekly mock examinations to prepare undergraduate students for the HEC Competency Test.
               </p>
             </div>
 
