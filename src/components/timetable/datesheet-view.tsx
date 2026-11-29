@@ -175,32 +175,33 @@ export function DatesheetView() {
         </div>
 
         {/* Filters and Search Bar */}
-        <div className="datesheet-controls-card">
+        <div className="panel hec-controls-card">
           <div className="hec-filter-row">
-            <div className="hec-batch-pill-tabs" role="tablist" aria-label="Batch Filter">
-              <span className="hec-filter-label">Batch:</span>
-              {(["all", "CS-7", "AI-7", "SE-7"] as const).map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  role="tab"
-                  aria-selected={hecBatchFilter === b}
-                  className={`hec-pill-btn ${hecBatchFilter === b ? "active" : ""}`}
-                  onClick={() => setHecBatchFilter(b)}
-                >
-                  {b === "all" ? "All Batches" : b}
-                </button>
-              ))}
+            <div className="hec-select-group">
+              <label htmlFor="hec-batch-select" className="hec-filter-label">
+                Filter by Batch
+              </label>
+              <select
+                id="hec-batch-select"
+                className="hec-batch-select"
+                value={hecBatchFilter}
+                onChange={(e) => setHecBatchFilter(e.target.value as "all" | "CS-7" | "AI-7" | "SE-7")}
+              >
+                <option value="all">All Batches (CS-7, SE-7, AI-7)</option>
+                <option value="CS-7">CS-7 · Tuesdays (Labs 2 &amp; 4)</option>
+                <option value="SE-7">SE-7 · Thursdays (Lab 3)</option>
+                <option value="AI-7">AI-7 · Wednesdays (Lab 3)</option>
+              </select>
             </div>
 
-            <div className="hec-search-wrap">
-              <Search size={16} aria-hidden />
+            <label className="search hec-search-box">
+              <Search size={17} aria-hidden />
               <input
-                type="text"
-                placeholder="Search date, week, supervisor, or batch..."
+                type="search"
+                placeholder="Search date, week, or supervisor..."
                 value={hecSearch}
                 onChange={(e) => setHecSearch(e.target.value)}
-                className="hec-search-input"
+                aria-label="Search HEC Competency Test sessions"
               />
               {hecSearch && (
                 <button
@@ -212,11 +213,11 @@ export function DatesheetView() {
                   <X size={14} />
                 </button>
               )}
-            </div>
+            </label>
 
             <button
               type="button"
-              className="btn tap datesheet-ics-btn"
+              className="btn tap hec-export-btn"
               onClick={handleDownloadHecIcs}
               title="Download official iCalendar (.ics) for HEC tests"
             >
