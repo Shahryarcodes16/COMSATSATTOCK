@@ -243,13 +243,13 @@ export function Sidebar() {
       { id: "about" as View, label: "About & Support", icon: Info },
     ];
     if (datesheetActive) {
-      desktopNav.splice(2, 0, { id: "datesheet" as View, label: "Date Sheet", icon: CalendarDays });
+      desktopNav.splice(2, 0, { id: "datesheet" as View, label: "HEC Tests", icon: CalendarDays });
     }
   } else {
     desktopNav = datesheetActive
       ? [
           ...BASE_DESKTOP_NAV.slice(0, 2),
-          { id: "datesheet" as View, label: "Date Sheet", icon: CalendarDays },
+          { id: "datesheet" as View, label: "HEC Tests", icon: CalendarDays },
           ...BASE_DESKTOP_NAV.slice(2),
         ]
       : BASE_DESKTOP_NAV;

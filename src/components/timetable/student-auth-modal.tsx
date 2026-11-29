@@ -536,7 +536,7 @@ export function StudentAuthModal({
                   style={{ justifyContent: "center" }}
                 >
                   <CalendarDays size={16} aria-hidden />
-                  <span>Check Midterm Datesheet</span>
+                  <span>Check HEC Test Schedule</span>
                 </button>
 
                 <button

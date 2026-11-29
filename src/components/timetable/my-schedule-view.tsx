@@ -227,10 +227,10 @@ export function MyScheduleView() {
             type="button"
             className="btn tap datesheet-quick-btn"
             onClick={() => setView("datesheet")}
-            title="View Midterm Examination Date Sheet"
+            title="View HEC Competency Test Schedule"
           >
             <CalendarDays size={16} aria-hidden />
-            <span>Midterm Date Sheet</span>
+            <span>HEC Test Schedule</span>
           </button>
         )}
 
