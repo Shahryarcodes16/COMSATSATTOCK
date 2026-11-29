@@ -256,7 +256,7 @@ export function DatesheetView() {
                 <Sparkles size={16} aria-hidden />
                 <span>HEC Undergraduate Competency Test (UCT) Preparation</span>
               </div>
-              <h1 className="page-title">HEC Competency Test &amp; Lab Schedule</h1>
+              <h1 className="page-title">HEC Competency Test</h1>
               <p className="quiet">
                 Weekly mock examinations to prepare undergraduate students for the HEC Competency Test.
               </p>
