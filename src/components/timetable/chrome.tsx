@@ -337,7 +337,6 @@ export function Sidebar() {
 export function Topbar() {
   const { now, theme, toggleTheme, setView, view, goBack } = useDesk();
   const isSearchActive = view === "find";
-  const datesheetActive = isDatesheetActive(now);
   const [facultyActive, setFacultyActive] = useState(() => !!getActiveFacultySession());
   const messageCount = useTeacherMessageCount();
 
@@ -372,26 +371,6 @@ export function Topbar() {
         </div>
       </div>
       <div className="topbar-actions">
-        {/* Datesheet / HEC Test quick pill button */}
-        {datesheetActive && (
-          <button
-            type="button"
-            className={`datesheet-topbar-pill tap ${view === "datesheet" ? "on" : ""}`}
-            onClick={() => (view === "datesheet" ? goBack("today") : setView("datesheet"))}
-            title={view === "datesheet" ? "Close Test Schedule and return" : "Open HEC Competency Test Schedule"}
-          >
-            <span className="datesheet-pill-dot" />
-            <span className="datesheet-pill-title">HEC Test</span>
-            {view === "datesheet" ? (
-              <span className="datesheet-pill-badge" style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
-                <X size={12} /> Close
-              </span>
-            ) : (
-              <span className="datesheet-pill-badge">Nov 24–Jan 21</span>
-            )}
-          </button>
-        )}
-
         {/* Desktop search button */}
         <button
           type="button"
