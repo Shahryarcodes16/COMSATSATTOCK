@@ -24,10 +24,67 @@ import { CoordinatorWorkspaceView } from "@/components/timetable/coordinator-wor
 import { getActiveStudentSession, type StudentSession } from "@/lib/student";
 import { getActiveFacultySession, type FacultySession } from "@/lib/faculty-auth";
 import { getActiveCoordinatorSession, type CoordinatorSession } from "@/lib/coordinator";
+import crest from "@/assets/crest.png";
+
+function AppLaunchSplash() {
+  const [phase, setPhase] = useState<"visible" | "fading" | "hidden">(() => {
+    if (typeof window === "undefined") return "hidden";
+    try {
+      if (sessionStorage.getItem("fortis_boot_splash_done") === "1") return "hidden";
+    } catch {
+      // ignore storage restrictions
+    }
+    return "visible";
+  });
+
+  useEffect(() => {
+    if (phase !== "visible") return;
+    const fadeTimer = setTimeout(() => setPhase("fading"), 900);
+    const hideTimer = setTimeout(() => {
+      setPhase("hidden");
+      try {
+        sessionStorage.setItem("fortis_boot_splash_done", "1");
+      } catch {
+        // ignore
+      }
+    }, 1300);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
+    };
+  }, [phase]);
+
+  if (phase === "hidden") return null;
+
+  return (
+    <div
+      className={`fortis-launch-splash ${phase === "fading" ? "is-fading" : ""}`}
+      aria-hidden="true"
+    >
+      <div className="fortis-splash-orb fortis-splash-orb-a" />
+      <div className="fortis-splash-orb fortis-splash-orb-b" />
+      <div className="fortis-splash-center">
+        <div className="fortis-splash-ring-wrap">
+          <span className="fortis-splash-ring ring-1" />
+          <span className="fortis-splash-ring ring-2" />
+          <img src={crest} alt="" className="fortis-splash-crest" />
+        </div>
+        <div className="fortis-splash-copy">
+          <span className="fortis-splash-title">FORTIS</span>
+          <span className="fortis-splash-sub">COMSATS UNIVERSITY ISLAMABAD · ATTOCK</span>
+        </div>
+        <div className="fortis-splash-bar">
+          <span className="fortis-splash-bar-fill" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Desk() {
   return (
     <DeskProvider>
+      <AppLaunchSplash />
       <PwaOfflineEngine />
       <Frame />
     </DeskProvider>

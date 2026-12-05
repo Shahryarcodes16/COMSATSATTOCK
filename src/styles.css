@@ -14969,3 +14969,165 @@ article.mini.makeup-class .mini-label > span:first-child {
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   FORTIS Animated Launch Splash Screen (Seamless PWA Boot Experience)
+   ========================================================================== */
+@keyframes fortisSplashRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes fortisSplashPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fortisSplashBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.fortis-launch-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #163d4f 0%, #132e3d 55%, #0a1b26 100%);
+  overflow: hidden;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fortis-launch-splash.is-fading {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.fortis-splash-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.fortis-splash-orb-a {
+  width: 280px;
+  height: 280px;
+  top: 10%;
+  left: -60px;
+  background: rgba(8, 127, 121, 0.35);
+  animation: gatewayOrbFloat 6s ease-in-out infinite;
+}
+
+.fortis-splash-orb-b {
+  width: 260px;
+  height: 260px;
+  bottom: 12%;
+  right: -60px;
+  background: rgba(56, 189, 248, 0.22);
+  animation: gatewayOrbFloat 7s ease-in-out infinite reverse;
+}
+
+.fortis-splash-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  text-align: center;
+  animation: fortisSplashPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fortis-splash-ring-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fortis-splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(45, 212, 191, 0.55);
+  animation: fortisSplashRing 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.fortis-splash-ring.ring-2 {
+  animation-delay: 0.6s;
+}
+
+.fortis-splash-crest {
+  width: 78px;
+  height: 78px;
+  border-radius: 9999px;
+  object-fit: cover;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(45, 212, 191, 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+.fortis-splash-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fortis-splash-title {
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #ffffff 10%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.fortis-splash-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.fortis-splash-bar {
+  width: 140px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  position: relative;
+}
+
+.fortis-splash-bar-fill {
+  display: block;
+  width: 55%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #2dd4bf, transparent);
+  animation: fortisSplashBar 1s ease-in-out infinite;
+}
