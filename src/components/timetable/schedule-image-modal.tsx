@@ -36,10 +36,10 @@ export function ExportScheduleImage({
         type="button"
         className="btn tap"
         onClick={() => setIsOpen(true)}
-        title="Generate Phone Wallpaper or WhatsApp Share Card"
+        title="Download High-Resolution PNG Class Schedule or Wallpaper"
       >
         <ImageIcon size={16} aria-hidden />
-        <span>Wallpaper / Card</span>
+        <span>High-Res PNG</span>
       </button>
 
       {isOpen && (
@@ -67,6 +67,7 @@ function ScheduleImageModal({
 }) {
   const [format, setFormat] = useState<ImageFormat>("wallpaper");
   const [theme, setTheme] = useState<ImageTheme>("navy");
+  const [scale, setScale] = useState<2 | 3>(2);
   const [rendering, setRendering] = useState(false);
   const [shared, setShared] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -83,6 +84,7 @@ function ScheduleImageModal({
       list,
       format,
       theme,
+      scale,
     }).finally(() => {
       if (active) setRendering(false);
     });
@@ -90,7 +92,7 @@ function ScheduleImageModal({
     return () => {
       active = false;
     };
-  }, [title, subtitle, list, format, theme]);
+  }, [title, subtitle, list, format, theme, scale]);
 
   const handleDownload = () => {
     const canvas = canvasRef.current;
@@ -170,6 +172,26 @@ function ScheduleImageModal({
                 >
                   <Sun size={15} aria-hidden />
                   <span>Clean Light</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="control-group">
+              <span className="group-label">Resolution</span>
+              <div className="toggle-group" role="group" aria-label="Image resolution">
+                <button
+                  type="button"
+                  className={`btn tap ${scale === 2 ? "solid" : ""}`}
+                  onClick={() => setScale(2)}
+                >
+                  <span>2x HD (2160px+)</span>
+                </button>
+                <button
+                  type="button"
+                  className={`btn tap ${scale === 3 ? "solid" : ""}`}
+                  onClick={() => setScale(3)}
+                >
+                  <span>3x Ultra-HD (4K)</span>
                 </button>
               </div>
             </div>

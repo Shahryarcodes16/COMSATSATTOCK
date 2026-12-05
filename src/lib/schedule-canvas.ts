@@ -18,6 +18,7 @@ export interface CanvasRenderOptions {
   list: ClassEntry[];
   format: ImageFormat;
   theme: ImageTheme;
+  scale?: 1 | 2 | 3;
 }
 
 // Pre-load the crest image
@@ -105,15 +106,19 @@ export async function renderScheduleToCanvas(
   const minWallpaperH = 1920;
   const totalContentH = startY + headerH + gapAfterHeader + totalDaysH + footerH + 30;
 
-  // Canvas dimensions
+  // Canvas logical dimensions & high-DPI pixel scaling (default 2x HD)
+  const scale = options.scale ?? 2;
   const width = isWallpaper ? 1080 : 1240;
   const height = isWallpaper ? Math.max(minWallpaperH, totalContentH) : 880;
 
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
 
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Could not get 2D context");
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 
   // Load crest
   let crestImg: HTMLImageElement | null = null;
