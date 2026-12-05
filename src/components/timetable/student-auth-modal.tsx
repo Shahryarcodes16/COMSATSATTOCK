@@ -436,23 +436,59 @@ export function StudentAuthModal({
                   gap: "0.85rem",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <img src={crest} alt="CUI Crest" style={{ width: 34, height: 34, objectFit: "contain" }} />
-                    <div>
-                      <b style={{ display: "block", fontSize: "0.95rem" }}>{session.profile.fullName}</b>
-                      <span className="fine quiet">{session.profile.email}</span>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: "10px",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: "1 1 180px" }}>
+                    <img
+                      src={crest}
+                      alt="CUI Crest"
+                      style={{ width: 36, height: 36, objectFit: "contain", flexShrink: 0 }}
+                    />
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <b
+                        style={{
+                          display: "block",
+                          fontSize: "0.96rem",
+                          lineHeight: 1.25,
+                          wordBreak: "break-word",
+                        }}
+                      >
+                        {session.profile.fullName}
+                      </b>
+                      <span
+                        className="fine quiet"
+                        style={{
+                          display: "block",
+                          fontSize: "0.78rem",
+                          lineHeight: 1.35,
+                          marginTop: "2px",
+                          overflowWrap: "anywhere",
+                          wordBreak: "break-word",
+                        }}
+                      >
+                        {session.profile.email}
+                      </span>
                     </div>
                   </div>
                   <span
                     style={{
                       background: "#087f79",
                       color: "#fff",
-                      fontSize: "0.75rem",
+                      fontSize: "0.74rem",
                       fontWeight: 700,
                       padding: "4px 10px",
                       borderRadius: 12,
                       letterSpacing: "0.5px",
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
+                      alignSelf: "flex-start",
                     }}
                   >
                     {session.profile.regNo}
@@ -471,17 +507,17 @@ export function StudentAuthModal({
                     border: "1px solid var(--c-line, #e2e8f0)",
                   }}
                 >
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <span className="fine quiet" style={{ display: "block" }}>Degree Program</span>
-                    <b>{session.profile.programTitle}</b>
+                    <b style={{ wordBreak: "break-word" }}>{session.profile.programTitle}</b>
                   </div>
-                  <div>
-                    <span className="fine quiet" style={{ display: "block" }}>Session & Year</span>
+                  <div style={{ minWidth: 0 }}>
+                    <span className="fine quiet" style={{ display: "block" }}>Session &amp; Year</span>
                     <b>{session.profile.session === "FA" ? "Fall" : "Spring"} 20{session.profile.year}</b>
                   </div>
-                  <div style={{ gridColumn: "span 2" }}>
+                  <div style={{ gridColumn: "span 2", minWidth: 0 }}>
                     <span className="fine quiet" style={{ display: "block" }}>Department</span>
-                    <span>{session.profile.department}</span>
+                    <span style={{ wordBreak: "break-word" }}>{session.profile.department}</span>
                   </div>
                 </div>
 
