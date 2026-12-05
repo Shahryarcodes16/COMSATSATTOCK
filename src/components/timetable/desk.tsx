@@ -39,7 +39,7 @@ function AppLaunchSplash() {
 
   useEffect(() => {
     if (phase !== "visible") return;
-    const fadeTimer = setTimeout(() => setPhase("fading"), 900);
+    const fadeTimer = setTimeout(() => setPhase("fading"), 2400);
     const hideTimer = setTimeout(() => {
       setPhase("hidden");
       try {
@@ -47,7 +47,7 @@ function AppLaunchSplash() {
       } catch {
         // ignore
       }
-    }, 1300);
+    }, 2900);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
