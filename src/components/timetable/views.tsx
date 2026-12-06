@@ -451,7 +451,7 @@ export function TodayView() {
         <div>
           <p className="eyebrow">COMSATS University Islamabad · Attock Campus</p>
           <h1 className="page-title">Campus overview</h1>
-          <p className="quiet">Your schedule. Your spaces. Your next move.</p>
+          <p className="quiet">Daily timetable, room availability, and campus alerts.</p>
         </div>
         <span className="term-badge">Timetable · 5 Oct 2026</span>
       </div>
@@ -482,10 +482,9 @@ export function TodayView() {
             Attock campus timetable
           </span>
           <h2>
-            A little more clarity.
-            <br />A lot less rushing.
+            Today&apos;s campus schedule
           </h2>
-          <p>Know where to be, find a free room, and make time to connect.</p>
+          <p>Check your next lecture, inspect free rooms and labs, or browse batch and faculty timetables.</p>
           <div className="overview-actions">
             <button type="button" className="btn solid tap" onClick={() => setView("rooms")}>
               <Zap size={16} aria-hidden />

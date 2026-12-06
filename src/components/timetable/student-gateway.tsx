@@ -550,9 +550,9 @@ export function StudentGateway({
 
             <div className="student-gateway-titles">
               <h1>FORTIS</h1>
-              <p className="student-gateway-tagline">Smart Campus Timetable & Academic Companion</p>
+              <p className="student-gateway-tagline">Campus Timetable &amp; Academic Portal</p>
               <p className="student-gateway-desc">
-                The official timetable network for COMSATS University Islamabad, Attock Campus. Real-time class schedules, live room radar, teacher broadcasts, and collision-free makeup coordination in one unified system.
+                Official class schedules, room availability, faculty hours, and academic notices for COMSATS University Islamabad, Attock Campus.
               </p>
             </div>
           </div>
@@ -637,7 +637,9 @@ export function StudentGateway({
               }}
             >
               <User size={16} />
-              <span>Student Portal</span>
+              <span>
+                Student<span className="role-switcher-compact"> Portal</span>
+              </span>
             </button>
             <button
               type="button"
@@ -651,7 +653,9 @@ export function StudentGateway({
               }}
             >
               <GraduationCap size={16} />
-              <span>Faculty Portal</span>
+              <span>
+                Faculty<span className="role-switcher-compact"> Portal</span>
+              </span>
             </button>
             <button
               type="button"
@@ -917,9 +921,10 @@ export function StudentGateway({
                   <Lock size={16} style={{ position: "absolute", left: 12, top: 13, color: "var(--muted, #64748b)" }} />
                   <button
                     type="button"
-                    className="icon-btn tap"
+                    className="password-toggle-btn tap"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ position: "absolute", right: 8, top: 8 }}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    tabIndex={-1}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -1018,9 +1023,10 @@ export function StudentGateway({
                   <Lock size={16} style={{ position: "absolute", left: 12, top: 13, color: "var(--muted, #64748b)" }} />
                   <button
                     type="button"
-                    className="icon-btn tap"
+                    className="password-toggle-btn tap"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ position: "absolute", right: 8, top: 8 }}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    tabIndex={-1}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -1345,9 +1351,10 @@ export function StudentGateway({
                   <Lock size={16} style={{ position: "absolute", left: 12, top: 13, color: "var(--muted, #64748b)" }} />
                   <button
                     type="button"
-                    className="icon-btn tap"
+                    className="password-toggle-btn tap"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ position: "absolute", right: 8, top: 8 }}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    tabIndex={-1}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -1472,9 +1479,10 @@ export function StudentGateway({
                   <Lock size={16} style={{ position: "absolute", left: 12, top: 13, color: "var(--muted, #64748b)" }} />
                   <button
                     type="button"
-                    className="icon-btn tap"
+                    className="password-toggle-btn tap"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ position: "absolute", right: 8, top: 8 }}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    tabIndex={-1}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>

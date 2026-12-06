@@ -281,24 +281,6 @@ export function Sidebar() {
           );
         })}
       </nav>
-      {datesheetActive && (
-        <div className="datesheet-sidebar-card">
-          <div className="datesheet-sidebar-badge-row">
-            <span className="datesheet-live-dot" />
-            <span className="datesheet-badge-text">HEC COMPETENCY</span>
-          </div>
-          <p className="datesheet-sidebar-title">HEC Test Schedule</p>
-          <p className="datesheet-sidebar-desc">CS-7 (Tue) · AI-7 (Wed) · SE-7 (Thu)</p>
-          <button
-            type="button"
-            className={`btn tap datesheet-sidebar-btn ${view === "datesheet" ? "solid" : ""}`}
-            onClick={() => setView("datesheet")}
-          >
-            <CalendarDays size={14} aria-hidden />
-            <span>{view === "datesheet" ? "Viewing Schedule" : "Open Schedule"}</span>
-          </button>
-        </div>
-      )}
       <div className="side-foot">
         <span className="side-campus">
           <GraduationCap size={18} aria-hidden />
