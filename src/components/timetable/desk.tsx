@@ -97,9 +97,10 @@ export function Desk() {
 
 function Frame() {
   const { view, setView, detail } = useDesk();
-  const [studentSession, setStudentSession] = useState<StudentSession | null>(() => getActiveStudentSession());
-  const [facultySession, setFacultySession] = useState<FacultySession | null>(() => getActiveFacultySession());
-  const [coordinatorSession, setCoordinatorSession] = useState<CoordinatorSession | null>(() => getActiveCoordinatorSession());
+  const [sessionChecked, setSessionChecked] = useState(false);
+  const [studentSession, setStudentSession] = useState<StudentSession | null>(null);
+  const [facultySession, setFacultySession] = useState<FacultySession | null>(null);
+  const [coordinatorSession, setCoordinatorSession] = useState<CoordinatorSession | null>(null);
 
   useEffect(() => {
     // If incoming link contains a QuickShare code, automatically switch to My Schedule view
@@ -112,10 +113,11 @@ function Frame() {
   }, [setView]);
 
   useEffect(() => {
-    // Keep sessions strictly in sync with client storage & broadcast updates
+    // Hydrate sessions on client mount so SSR/initial paint shows a calm loading state instead of flashing login
     setStudentSession(getActiveStudentSession());
     setFacultySession(getActiveFacultySession());
     setCoordinatorSession(getActiveCoordinatorSession());
+    setSessionChecked(true);
 
     const handleStudentSession = (e: Event) => {
       const customEvent = e as CustomEvent<StudentSession | null>;
@@ -156,6 +158,20 @@ function Frame() {
         <main id="main">
           <AdminPortal />
         </main>
+      </div>
+    );
+  }
+
+  if (!sessionChecked && view !== "coordinator") {
+    return (
+      <div className="app">
+        <div className="auth-checking-screen" role="status" aria-live="polite">
+          <div className="auth-checking-card">
+            <img src={crest} alt="FORTIS" className="auth-checking-crest" />
+            <div className="auth-checking-spinner" aria-hidden="true" />
+            <p className="auth-checking-label">Loading your timetable…</p>
+          </div>
+        </div>
       </div>
     );
   }

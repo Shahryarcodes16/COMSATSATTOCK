@@ -15288,3 +15288,58 @@ article.mini.makeup-class .mini-label > span:first-child {
   color: var(--c-accent);
   border-color: var(--c-accent);
 }
+
+/* ==========================================================================
+   Session Check Loading State (Prevents Sign-In Flash on Hydration)
+   ========================================================================== */
+@keyframes authSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-checking-screen {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-canvas);
+  padding: 1.5rem;
+}
+
+.auth-checking-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.75rem 2.25rem;
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.auth-checking-crest {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: var(--r-md);
+}
+
+.auth-checking-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--c-line);
+  border-top-color: var(--c-accent);
+  border-radius: 9999px;
+  animation: authSpin 0.7s linear infinite;
+}
+
+.auth-checking-label {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--c-muted);
+}
