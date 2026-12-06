@@ -15,7 +15,10 @@ import { TeacherMessagesView } from "@/components/timetable/teacher-messages-vie
 import { DeskProvider, useDesk } from "@/components/timetable/context";
 import { CampusFooter, Dock, Sidebar, Topbar } from "@/components/timetable/chrome";
 import { DetailSheet } from "@/components/timetable/sheet";
-import { useClassNotificationScheduler } from "@/components/timetable/notification-modal";
+import {
+  InAppNotificationToastHost,
+  useClassNotificationScheduler,
+} from "@/components/timetable/notification-modal";
 import { StudentGateway } from "@/components/timetable/student-gateway";
 import { FacultyWorkspaceView } from "@/components/timetable/faculty-workspace-view";
 import { AboutSupportView } from "@/components/timetable/about-support-view";
@@ -86,6 +89,7 @@ export function Desk() {
     <DeskProvider>
       <AppLaunchSplash />
       <PwaOfflineEngine />
+      <InAppNotificationToastHost />
       <Frame />
     </DeskProvider>
   );

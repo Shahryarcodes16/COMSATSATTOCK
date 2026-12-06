@@ -3,6 +3,14 @@ export interface NotificationSettings {
   leadMinutes: 5 | 10 | 15;
   sound: boolean;
   source: "pinned" | "custom";
+  inAppAlerts: boolean;
+}
+
+export interface InAppToastPayload {
+  id: string;
+  title: string;
+  body: string;
+  kind?: "reminder" | "info" | "warning";
 }
 
 const STORAGE_KEY = "cui_class_notifications_v1";
@@ -12,7 +20,17 @@ export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
   leadMinutes: 10,
   sound: true,
   source: "pinned",
+  inAppAlerts: true,
 };
+
+export function dispatchInAppToast(payload: Omit<InAppToastPayload, "id">): void {
+  if (typeof window === "undefined") return;
+  const full: InAppToastPayload = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    ...payload,
+  };
+  window.dispatchEvent(new CustomEvent("cui:in-app-toast", { detail: full }));
+}
 
 export function isNotificationSupported(): boolean {
   return typeof window !== "undefined" && "Notification" in window;
@@ -210,13 +228,21 @@ export async function sendSystemNotification(
   }
 }
 
+function getCampusDateKey(): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Karachi" }).format(new Date());
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
 /**
  * Check whether a specific class slot has already been notified today
  */
 export function hasNotifiedToday(key: string): boolean {
   if (typeof window === "undefined") return false;
   try {
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getCampusDateKey();
     const sentKey = `cui_notif_${todayStr}_${key}`;
     return sessionStorage.getItem(sentKey) === "1" || localStorage.getItem(sentKey) === "1";
   } catch {
@@ -230,7 +256,7 @@ export function hasNotifiedToday(key: string): boolean {
 export function markNotifiedToday(key: string): void {
   if (typeof window === "undefined") return;
   try {
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getCampusDateKey();
     const sentKey = `cui_notif_${todayStr}_${key}`;
     sessionStorage.setItem(sentKey, "1");
     localStorage.setItem(sentKey, "1");
