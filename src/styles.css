@@ -15261,25 +15261,103 @@ article.mini.makeup-class .mini-label > span:first-child {
 /* ==========================================================================
    Unified Card, Button, and Spacing Rhythm Across All Views
    ========================================================================== */
+
+/* 1. One Page & Grid Spacing Rhythm */
+.page,
+.campus-pulse-container,
+.tm-page,
+.admin-portal,
+.hec-view-container {
+  gap: 1.25rem;
+}
+
+.stack {
+  gap: 0.85rem;
+}
+
+.tile-grid,
+.datesheet-cards-grid,
+.hec-weekly-schedule-grid,
+.pulse-metrics-grid,
+.active-classes-grid,
+.admin-stats-grid,
+.zero-clash-cards-grid,
+.about-features-grid {
+  gap: 0.85rem;
+}
+
+.panel-head,
+.section-head-row {
+  margin-bottom: 0.9rem;
+}
+
+/* 2. One Card Surface Style Everywhere */
 .panel,
+.datesheet-hero,
+.datesheet-card,
+.hec-schedule-rule-card,
+.hec-controls-card,
 .admin-stat-card,
 .admin-tab-content,
 .tm-card,
+.tm-empty-state,
 .pulse-banner-card,
 .metric-card,
 .active-class-card,
 .event-timeline-item,
-.stat {
+.stat,
+.tile,
+.class-card,
+.busy-row,
+.zero-clash-option-card,
+.developer-profile-card,
+.about-feature-card {
   background: var(--c-paper);
   border: 1px solid var(--c-line);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow);
 }
 
+/* Consistent Section Card Padding */
+.panel,
+.datesheet-hero,
+.admin-tab-content,
+.pulse-banner-card,
+.developer-profile-card {
+  padding: 1.25rem;
+}
+
+/* Consistent Item Card Padding */
+.datesheet-card,
+.hec-schedule-rule-card,
+.admin-stat-card,
+.tm-card,
+.metric-card,
+.active-class-card,
+.zero-clash-option-card,
+.about-feature-card {
+  padding: 1rem;
+}
+
+/* 3. One Button & Control Rhythm */
+.btn,
+.tab-btn,
 .admin-nav-tab,
 .tm-tab-btn,
-.btn {
+.hec-batch-select,
+.input,
+.select {
   border-radius: var(--r-md);
+}
+
+.btn,
+.admin-nav-tab,
+.tm-tab-btn {
+  min-height: 2.35rem;
+}
+
+.btn.sm {
+  min-height: 2rem;
 }
 
 .admin-nav-tab.active,
@@ -15287,6 +15365,35 @@ article.mini.makeup-class .mini-label > span:first-child {
   background: var(--c-brass-soft);
   color: var(--c-accent);
   border-color: var(--c-accent);
+}
+
+@media (max-width: 768px) {
+  .page,
+  .campus-pulse-container,
+  .tm-page,
+  .admin-portal,
+  .hec-view-container {
+    gap: 1rem;
+  }
+
+  .panel,
+  .datesheet-hero,
+  .admin-tab-content,
+  .pulse-banner-card,
+  .developer-profile-card {
+    padding: 1rem;
+  }
+
+  .datesheet-card,
+  .hec-schedule-rule-card,
+  .admin-stat-card,
+  .tm-card,
+  .metric-card,
+  .active-class-card,
+  .zero-clash-option-card,
+  .about-feature-card {
+    padding: 0.9rem;
+  }
 }
 
 /* ==========================================================================
