@@ -953,8 +953,8 @@ export function CoordinatorWorkspaceView() {
           onClick={() => setActiveTab("arrange")}
         >
           <Sparkles size={16} />
-          <span className="tab-label-full">⚡ Arrange Class for Student</span>
-          <span className="tab-label-short">⚡ Arrange</span>
+          <span className="tab-label-full">Arrange Class for Student</span>
+          <span className="tab-label-short">Arrange</span>
         </button>
         <button
           type="button"
@@ -964,8 +964,8 @@ export function CoordinatorWorkspaceView() {
           onClick={() => setActiveTab("registry")}
         >
           <CalendarCheck size={16} />
-          <span className="tab-label-full">📋 Arranged Registry ({activeMakeups.length})</span>
-          <span className="tab-label-short">📋 Registry ({activeMakeups.length})</span>
+          <span className="tab-label-full">Arranged Registry ({activeMakeups.length})</span>
+          <span className="tab-label-short">Registry ({activeMakeups.length})</span>
         </button>
         <button
           type="button"
@@ -975,8 +975,8 @@ export function CoordinatorWorkspaceView() {
           onClick={() => setActiveTab("radar")}
         >
           <Zap size={16} />
-          <span className="tab-label-full">🔍 Campus Rooms Live Radar</span>
-          <span className="tab-label-short">🔍 Radar</span>
+          <span className="tab-label-full">Campus Rooms Live Radar</span>
+          <span className="tab-label-short">Radar</span>
         </button>
       </div>
 
@@ -1083,7 +1083,7 @@ export function CoordinatorWorkspaceView() {
               {/* Batch Selector */}
               <label className="stack" style={{ gap: "0.35rem" }}>
                 <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--c-ink)" }}>
-                  🎓 Target Student Batch ({batches.length} campus batches)
+                  Target Student Batch ({batches.length} campus batches)
                 </span>
                 <input
                   type="text"
@@ -1109,7 +1109,7 @@ export function CoordinatorWorkspaceView() {
               {/* Teacher Selector */}
               <label className="stack" style={{ gap: "0.35rem" }}>
                 <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--c-ink)" }}>
-                  👨‍🏫 Instructor / Faculty Member ({teachers.length} faculty)
+                  Instructor / Faculty Member ({teachers.length} faculty)
                 </span>
                 <input
                   type="text"
@@ -1135,7 +1135,7 @@ export function CoordinatorWorkspaceView() {
               {/* Subject Selector */}
               <label className="stack" style={{ gap: "0.35rem" }}>
                 <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--c-ink)" }}>
-                  📚 Course / Subject
+                  Course / Subject
                 </span>
                 <select
                   className="input select"

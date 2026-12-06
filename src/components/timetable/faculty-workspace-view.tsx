@@ -29,6 +29,11 @@ import {
   Bell,
   ChevronRight,
   ExternalLink,
+  FileText,
+  FlaskConical,
+  Landmark,
+  School,
+  Star,
 } from "lucide-react";
 import { useDesk } from "@/components/timetable/context";
 import { WeekGrid } from "@/components/timetable/week-grid";
@@ -499,7 +504,7 @@ export function FacultyWorkspaceView({
             }}
           >
             <AlertTriangle size={16} />
-            <span>🚨 Cancel a Class / Notify Students</span>
+            <span>Cancel a Class / Notify Students</span>
           </button>
 
           <button
@@ -508,7 +513,7 @@ export function FacultyWorkspaceView({
             onClick={() => setActiveTab("makeup")}
           >
             <Sparkles size={15} />
-            <span>⚡ Arrange Make-up Class</span>
+            <span>Arrange Make-up Class</span>
           </button>
         </div>
       </section>
@@ -552,7 +557,8 @@ export function FacultyWorkspaceView({
                     color: "var(--c-ink)",
                   }}
                 >
-                  📅 <b>{s.day.slice(0, 3)} {s.date.slice(5)}</b> · {s.time} ({s.venue})
+                  <CalendarDays size={13} aria-hidden style={{ verticalAlign: "-2px", marginRight: 4 }} />
+                  <b>{s.day.slice(0, 3)} {s.date.slice(5)}</b> · {s.time} ({s.venue})
                 </span>
               ))}
               {hecAssignedSessions.length > 4 && (
@@ -786,17 +792,19 @@ export function FacultyWorkspaceView({
                       <div className="lecture-status-group">
                         {cancellation && (
                           <span className="lecture-status-badge cancelled">
-                            ❌ CANCELLED TODAY
+                            CANCELLED TODAY
                           </span>
                         )}
                         {c.isHecTest && (
                           <span className="lecture-status-badge" style={{ background: "var(--c-accent)", color: "#fff" }}>
-                            📝 HEC Test
+                            <FileText size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                            HEC Test
                           </span>
                         )}
                         {c.isMakeup && (
                           <span className="lecture-status-badge makeup-pill">
-                            ⭐ Makeup Class
+                            <Star size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                            Makeup Class
                           </span>
                         )}
                         {isLive && !cancellation && (
@@ -821,7 +829,7 @@ export function FacultyWorkspaceView({
                     {/* Course Title */}
                     <div className="lecture-title-row">
                       <h4>{c.isHecTest && c.hecTitle ? c.hecTitle : subjects[c.subject]}</h4>
-                      {isLab && <span className="lab-tag-pill">🧪 Lab Session</span>}
+                      {isLab && <span className="lab-tag-pill"><FlaskConical size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />Lab Session</span>}
                       {c.makeupNote && <span className="makeup-note-text">Note: {c.makeupNote}</span>}
                     </div>
 
@@ -884,7 +892,7 @@ export function FacultyWorkspaceView({
                             }}
                           >
                             <Sparkles size={13} />
-                            <span>⚡ Book Make-up Slot</span>
+                            <span>Book Make-up Slot</span>
                           </button>
                         </div>
                       ) : (
@@ -1087,7 +1095,7 @@ export function FacultyWorkspaceView({
                               <div className="class-status-pills">
                                 {cancellation && (
                                   <span className="agenda-pill" style={{ background: "var(--crimson, #e11d48)", color: "#fff", fontWeight: 700 }}>
-                                    ❌ CANCELLED
+                                    CANCELLED
                                   </span>
                                 )}
                                 {isLive && !cancellation && (
@@ -1098,16 +1106,19 @@ export function FacultyWorkspaceView({
                                 )}
                                 {isMakeup && (
                                   <span className="agenda-pill makeup">
-                                    ⭐ Makeup
+                                    <Star size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                    Makeup
                                   </span>
                                 )}
                                 {isLab ? (
                                   <span className="agenda-pill lab">
-                                    🧪 Lab
+                                    <FlaskConical size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                    Lab
                                   </span>
                                 ) : (
                                   <span className="agenda-pill regular">
-                                    📚 Lecture
+                                    <BookOpen size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                    Lecture
                                   </span>
                                 )}
                               </div>
@@ -1229,7 +1240,7 @@ export function FacultyWorkspaceView({
                   <div key={subjectId} className="faculty-course-card">
                     <div className="course-card-head">
                       <div className="course-icon-badge">
-                        {isLab ? "🧪" : "📚"}
+                        {isLab ? <FlaskConical size={18} aria-hidden /> : <BookOpen size={18} aria-hidden />}
                       </div>
                       <div>
                         <h4>{subjects[subjectId]}</h4>
@@ -1446,7 +1457,7 @@ export function FacultyWorkspaceView({
                 onChange={(e) => setSelectedBatchId(Number(e.target.value))}
               >
                 {taughtBatchIds.length > 0 && (
-                  <optgroup label="⭐ Batches You Currently Teach">
+                  <optgroup label="Batches You Currently Teach">
                     {taughtBatchIds.map((id) => (
                       <option key={`taught-${id}`} value={id}>
                         {batches[id]} (Your Class)
@@ -1508,7 +1519,7 @@ export function FacultyWorkspaceView({
             </div>
             {matcherViewMode === "matrix" && (
               <span className="matrix-scroll-hint">
-                👉 Scroll horizontally on mobile to view all slots
+                Scroll horizontally on mobile to view all slots
               </span>
             )}
           </div>
@@ -1574,7 +1585,7 @@ export function FacultyWorkspaceView({
                               </div>
                               {cell.freeLabsCount > 0 && (
                                 <span className="labs-available-pill">
-                                  🧪 {cell.freeLabsCount} Labs Free
+                                  <FlaskConical size={12} aria-hidden /> {cell.freeLabsCount} Labs Free
                                 </span>
                               )}
                             </div>
@@ -1645,12 +1656,12 @@ export function FacultyWorkspaceView({
                           </span>
                           {slot.freeLabsCount > 0 && (
                             <span className="labs-count-chip">
-                              🧪 <strong>{slot.freeLabsCount}</strong> Labs Free
+                              <FlaskConical size={13} aria-hidden /> <strong>{slot.freeLabsCount}</strong> Labs Free
                             </span>
                           )}
                           {slot.freeLTsCount > 0 && (
                             <span className="lts-count-chip">
-                              🏛️ <strong>{slot.freeLTsCount}</strong> LTs Free
+                              <Landmark size={13} aria-hidden /> <strong>{slot.freeLTsCount}</strong> LTs Free
                             </span>
                           )}
                         </div>
@@ -1718,21 +1729,21 @@ export function FacultyWorkspaceView({
                       className={`counter-filter-btn labs ${roomCategoryFilter === "labs" ? "active" : ""}`}
                       onClick={() => setRoomCategoryFilter("labs")}
                     >
-                      🧪 Labs ({selectedSlotDetails.freeLabsCount})
+                      <FlaskConical size={13} aria-hidden /> Labs ({selectedSlotDetails.freeLabsCount})
                     </button>
                     <button
                       type="button"
                       className={`counter-filter-btn lts ${roomCategoryFilter === "lts" ? "active" : ""}`}
                       onClick={() => setRoomCategoryFilter("lts")}
                     >
-                      🏛️ LTs ({selectedSlotDetails.freeLTsCount})
+                      <Landmark size={13} aria-hidden /> LTs ({selectedSlotDetails.freeLTsCount})
                     </button>
                     <button
                       type="button"
                       className={`counter-filter-btn crs ${roomCategoryFilter === "crs" ? "active" : ""}`}
                       onClick={() => setRoomCategoryFilter("crs")}
                     >
-                      🏫 Classrooms ({selectedSlotDetails.freeCRsCount})
+                      <School size={13} aria-hidden /> Classrooms ({selectedSlotDetails.freeCRsCount})
                     </button>
                   </div>
 
@@ -2079,7 +2090,7 @@ export function FacultyWorkspaceView({
                         <div className="lecture-status-group">
                           {isCancelled ? (
                             <span className="lecture-status-badge cancelled">
-                              ❌ CANCELLED
+                              CANCELLED
                             </span>
                           ) : (
                             <span className="lecture-status-badge scheduled">
@@ -2091,7 +2102,7 @@ export function FacultyWorkspaceView({
 
                       <div className="lecture-title-row">
                         <h4>{subjects[c.subject]}</h4>
-                        {isLab && <span className="lab-tag-pill">🧪 Lab Session</span>}
+                        {isLab && <span className="lab-tag-pill"><FlaskConical size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />Lab Session</span>}
                         {matchingCancel && (
                           <span className="cancelled-reason-pill">
                             Reason: {matchingCancel.reason}

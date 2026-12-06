@@ -108,9 +108,9 @@ export function ClassList({
               <div className="class-kind">
                 <span>
                   {entry.isHecTest
-                    ? "📝 HEC Competency Test"
+                    ? "HEC Competency Test"
                     : entry.isMakeup
-                      ? "⭐ Make-up Class"
+                      ? "Make-up Class"
                       : /lab/i.test(subjects[entry.subject])
                         ? "Practical lab"
                         : "Lecture"}
@@ -121,7 +121,7 @@ export function ClassList({
                 </span>
                 {isCancelled && (
                   <span className="badge-cancelled-pill">
-                    ❌ Class Cancelled by Instructor
+                    Class Cancelled by Instructor
                   </span>
                 )}
               </div>
@@ -139,7 +139,7 @@ export function ClassList({
                     {cancellationRecord.reason ? ` Reason: "${cancellationRecord.reason}"` : ""}
                   </p>
                   <span className="room-freed-indicator">
-                    🟢 Venue <strong>{room || cancellationRecord.roomName}</strong> is freed and available for study.
+                    Venue <strong>{room || cancellationRecord.roomName}</strong> is freed and available for study.
                   </span>
                 </div>
               )}

@@ -27,6 +27,9 @@ import {
   Users,
   Zap,
   Flame,
+  FlaskConical,
+  Landmark,
+  School,
   X,
   XCircle,
   Radio,
@@ -355,7 +358,7 @@ export function TodayView() {
                       </span>
                     ) : c.isMakeup ? (
                       <span className="live-pill" style={{ background: "var(--c-accent)", color: "#fff" }}>
-                        ⭐ MAKE-UP
+                        MAKE-UP
                       </span>
                     ) : (
                       <span className="room-pill">
@@ -626,7 +629,7 @@ export function TodayView() {
                           <span className="flag cancelled-pill">Cancelled</span>
                         ) : c.isMakeup ? (
                           <span className="flag" style={{ background: "var(--c-accent)", color: "var(--c-on-accent)" }}>
-                            ⭐ Make-up
+                            Make-up
                           </span>
                         ) : isLive ? (
                           <span className="flag now">Live Now</span>
@@ -736,7 +739,10 @@ export function TodayView() {
                           <span>with {c.teacherName} · Slot: {SLOTS[c.slot]?.label || c.slot}</span>
                         </div>
                         {c.reason && <p className="quick-item-reason">"{c.reason}"</p>}
-                        <span className="quick-item-freed">🟢 Room {c.roomName} is free</span>
+                        <span className="quick-item-freed">
+                          <CheckCircle2 size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                          Room {c.roomName} is free
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -767,7 +773,8 @@ export function TodayView() {
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.82rem", fontWeight: 700, color: "var(--c-accent)" }}>
                     <span>
-                      ⭐ {todayBatchMakeups.length} Make-up Class{todayBatchMakeups.length > 1 ? "es" : ""} Scheduled for {pinnedBatchName}
+                      <Sparkles size={14} aria-hidden style={{ verticalAlign: "-2px", marginRight: 4 }} />
+                      {todayBatchMakeups.length} Make-up Class{todayBatchMakeups.length > 1 ? "es" : ""} Scheduled for {pinnedBatchName}
                     </span>
                   </div>
                   <div className="cancellations-list">
@@ -778,7 +785,10 @@ export function TodayView() {
                           <span>with {teachers[m.teacher] || "Instructor"} · {SLOTS[m.slot]?.label || m.slot}</span>
                         </div>
                         {m.note && <p className="quick-item-reason">&ldquo;{m.note}&rdquo;</p>}
-                        <span className="quick-item-freed">📍 Venue: {rooms[m.room] || "Campus"}</span>
+                        <span className="quick-item-freed">
+                          <Pin size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                          Venue: {rooms[m.room] || "Campus"}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -944,8 +954,8 @@ export function RoomsView() {
           onClick={() => setViewMode("radar")}
         >
           <Zap size={16} aria-hidden />
-          <span className="tab-label-full">⚡ Live Free Rooms Radar</span>
-          <span className="tab-label-short">⚡ Radar</span>
+          <span className="tab-label-full">Live Free Rooms Radar</span>
+          <span className="tab-label-short">Radar</span>
         </button>
         <button
           type="button"
@@ -955,8 +965,8 @@ export function RoomsView() {
           onClick={() => setViewMode("heatmap")}
         >
           <Flame size={16} aria-hidden />
-          <span className="tab-label-full">🔥 Utilization Heatmap</span>
-          <span className="tab-label-short">🔥 Heatmap</span>
+          <span className="tab-label-full">Utilization Heatmap</span>
+          <span className="tab-label-short">Heatmap</span>
         </button>
         <button
           type="button"
@@ -1071,7 +1081,8 @@ export function RoomsView() {
                               <b>{room.label}</b>
                               {isFreedByCancel ? (
                                 <span className="room-freed-tag">
-                                  🟢 Freed by Cancellation
+                                  <CheckCircle2 size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                  Freed by Cancellation
                                 </span>
                               ) : (
                                 <span>
@@ -1873,12 +1884,12 @@ export function FindView() {
                                   </div>
                                   {cell.freeLabsCount > 0 && (
                                     <span className="labs-available-pill">
-                                      🧪 {cell.freeLabsCount} Labs Free
+                                      <FlaskConical size={11} aria-hidden /> {cell.freeLabsCount} Labs Free
                                     </span>
                                   )}
                                   {cell.freeLTsCount > 0 && (
                                     <span className="lts-count-chip" style={{ fontSize: "0.68rem", padding: "0.1rem 0.4rem" }}>
-                                      🏛️ {cell.freeLTsCount} LTs Free
+                                      <Landmark size={11} aria-hidden /> {cell.freeLTsCount} LTs Free
                                     </span>
                                   )}
                                 </div>
@@ -1948,12 +1959,12 @@ export function FindView() {
                               </span>
                               {slotItem.freeLabsCount > 0 && (
                                 <span className="labs-count-chip">
-                                  🧪 <strong>{slotItem.freeLabsCount}</strong> Labs Free
+                                  <FlaskConical size={13} aria-hidden /> <strong>{slotItem.freeLabsCount}</strong> Labs Free
                                 </span>
                               )}
                               {slotItem.freeLTsCount > 0 && (
                                 <span className="lts-count-chip">
-                                  🏛️ <strong>{slotItem.freeLTsCount}</strong> LTs Free
+                                  <Landmark size={13} aria-hidden /> <strong>{slotItem.freeLTsCount}</strong> LTs Free
                                 </span>
                               )}
                             </div>
@@ -2021,21 +2032,21 @@ export function FindView() {
                           className={`counter-filter-btn labs ${roomCategoryFilter === "labs" ? "active" : ""}`}
                           onClick={() => setRoomCategoryFilter("labs")}
                         >
-                          🧪 Labs ({selectedSlotDetails.freeLabsCount})
+                          <FlaskConical size={13} aria-hidden /> Labs ({selectedSlotDetails.freeLabsCount})
                         </button>
                         <button
                           type="button"
                           className={`counter-filter-btn lts ${roomCategoryFilter === "lts" ? "active" : ""}`}
                           onClick={() => setRoomCategoryFilter("lts")}
                         >
-                          🏛️ LTs ({selectedSlotDetails.freeLTsCount})
+                          <Landmark size={13} aria-hidden /> LTs ({selectedSlotDetails.freeLTsCount})
                         </button>
                         <button
                           type="button"
                           className={`counter-filter-btn crs ${roomCategoryFilter === "crs" ? "active" : ""}`}
                           onClick={() => setRoomCategoryFilter("crs")}
                         >
-                          🏫 Classrooms ({selectedSlotDetails.freeCRsCount})
+                          <School size={13} aria-hidden /> Classrooms ({selectedSlotDetails.freeCRsCount})
                         </button>
                       </div>
 
@@ -2056,7 +2067,7 @@ export function FindView() {
                               <div key={r.id} className={`venue-card ${cardType}`}>
                                 <div className="venue-info">
                                   <span className="venue-group-tag">
-                                    {r.group === "Labs" ? "🧪 " : r.group === "Lecture theatres" ? "🏛️ " : "🏫 "}
+                                    {r.group === "Labs" ? <FlaskConical size={11} aria-hidden /> : r.group === "Lecture theatres" ? <Landmark size={11} aria-hidden /> : <School size={11} aria-hidden />}
                                     {r.group}
                                   </span>
                                   <span className="venue-name">{r.name}</span>

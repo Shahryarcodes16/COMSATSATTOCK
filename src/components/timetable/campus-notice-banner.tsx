@@ -289,7 +289,7 @@ export function CampusNoticeBanner() {
             <div className="cancellation-student-body">
               <div className="cancellation-student-header">
                 <span className="cancellation-student-tag">
-                  🚨 LECTURE CANCELLED
+                  LECTURE CANCELLED
                 </span>
                 <strong className="cancellation-student-subject">{c.subjectName} ({c.batchName})</strong>
                 <span className="fine quiet">• {c.targetDateLabel || dayLabel} at {slotLabel}</span>
@@ -352,7 +352,7 @@ export function CampusNoticeBanner() {
             <div className="makeup-student-body">
               <div className="makeup-student-header">
                 <span className="makeup-student-tag">
-                  ⭐ MAKE-UP CLASS ARRANGED
+                  MAKE-UP CLASS ARRANGED
                 </span>
                 <strong className="makeup-student-subject">{subjName} ({bName})</strong>
                 <span className="fine quiet">• {dayLabel} at {slotLabel}</span>

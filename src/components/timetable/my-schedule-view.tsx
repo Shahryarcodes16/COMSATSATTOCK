@@ -13,12 +13,16 @@ import {
   List,
   Mail,
   MapPin,
+  Megaphone,
   Plus,
   Share2,
   Trash2,
   Users,
   X,
+  CheckCircle2,
+  FileText,
   Sparkles,
+  XCircle,
   Radio,
 } from "lucide-react";
 import { useDesk } from "@/components/timetable/context";
@@ -325,7 +329,7 @@ export function MyScheduleView() {
             {clashes.map((c, idx) => (
               <li key={idx}>
                 <b>{DAYS[c.day]} · {SLOTS[c.slot]?.label} ({rangeLabel(c.slot)})</b>:{" "}
-                {c.entries.map((e) => subjects[e.subject]).join(" ⚡ clashes with ")}
+                {c.entries.map((e) => subjects[e.subject]).join(" clashes with ")}
               </li>
             ))}
           </ul>
@@ -417,7 +421,7 @@ export function MyScheduleView() {
                 liveSlot={clock.liveSlot}
                 caption={(entry) =>
                   [
-                    entry.isMakeup ? "⭐ Make-up" : "",
+                    entry.isMakeup ? "Make-up" : "",
                     batches[entry.batch],
                     entry.room >= 0 ? rooms[entry.room] : "",
                     entry.teacher >= 0 ? teachers[entry.teacher] : "",
@@ -483,10 +487,14 @@ export function MyScheduleView() {
                             <>
                               {entry.isHecTest ? (
                                 <span className="makeup-badge-tag" style={{ background: "var(--c-accent)", color: "#fff" }}>
-                                  📝 HEC Test
+                                  <FileText size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                  HEC Test
                                 </span>
                               ) : entry.isMakeup ? (
-                                <span className="makeup-badge-tag">⭐ Make-up Class</span>
+                                <span className="makeup-badge-tag">
+                                  <Sparkles size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                  Make-up Class
+                                </span>
                               ) : null}
                               {isLive ? <span className="live-pill">In Progress</span> : null}
                               {isPast ? <span className="past-pill">Finished</span> : null}
@@ -497,17 +505,22 @@ export function MyScheduleView() {
                         <div className="today-class-info">
                           {entry.isMakeup && entry.makeupNote && !cancellation && (
                             <p className="fine student-makeup-note-alert">
-                              📢 {entry.makeupNote}
+                              <Megaphone size={13} aria-hidden style={{ verticalAlign: "-2px", marginRight: 4 }} />
+                              {entry.makeupNote}
                             </p>
                           )}
                           {cancellation && (
                             <div className="cancelled-class-notice-box">
                               <p className="cancelled-notice-text">
-                                <strong>🚨 Class Cancelled by {cancellation.teacherName || teacherName || "Instructor"}</strong>
+                                <strong>
+                                  <XCircle size={13} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                  Class Cancelled by {cancellation.teacherName || teacherName || "Instructor"}
+                                </strong>
                                 {cancellation.reason ? ` · "${cancellation.reason}"` : ""}
                               </p>
                               <span className="room-freed-indicator">
-                                🟢 Venue <strong>{roomName}</strong> is now FREE
+                                <CheckCircle2 size={13} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                                Venue <strong>{roomName}</strong> is now FREE
                               </span>
                             </div>
                           )}
@@ -687,7 +700,7 @@ export function MyScheduleView() {
           </div>
 
           <p className="fine quiet">
-            💡 Tip: Use <strong>FORTIS ZeroClash</strong> to automatically solve timetable clashes, or <strong>FORTIS LiveSync</strong> to subscribe directly in Apple & Google Calendar!
+            Tip: Use <strong>FORTIS ZeroClash</strong> to automatically solve timetable clashes, or <strong>FORTIS LiveSync</strong> to subscribe directly in Apple &amp; Google Calendar!
           </p>
         </div>
       )}

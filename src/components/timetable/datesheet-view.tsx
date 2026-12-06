@@ -117,7 +117,7 @@ export function DatesheetView() {
           <div className="hec-weekly-schedule-grid">
             <div className="hec-schedule-rule-card test-rule batch-cs7">
               <div className="hec-rule-header">
-                <span className="hec-type-pill test">📝 Test · CS-7</span>
+                <span className="hec-type-pill test">Test · CS-7</span>
                 <span className="hec-rule-day">Every Tuesday</span>
               </div>
               <div className="hec-rule-time">
@@ -136,7 +136,7 @@ export function DatesheetView() {
 
             <div className="hec-schedule-rule-card test-rule batch-ai7">
               <div className="hec-rule-header">
-                <span className="hec-type-pill test">📝 Test · AI-7</span>
+                <span className="hec-type-pill test">Test · AI-7</span>
                 <span className="hec-rule-day">Every Wednesday</span>
               </div>
               <div className="hec-rule-time">
@@ -155,7 +155,7 @@ export function DatesheetView() {
 
             <div className="hec-schedule-rule-card test-rule batch-se7">
               <div className="hec-rule-header">
-                <span className="hec-type-pill test">📝 Test · SE-7</span>
+                <span className="hec-type-pill test">Test · SE-7</span>
                 <span className="hec-rule-day">Every Thursday</span>
               </div>
               <div className="hec-rule-time">

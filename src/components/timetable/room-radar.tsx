@@ -174,7 +174,14 @@ export function FreeRoomsRadar({
                     <span className="radar-room-name">{room.name}</span>
                   </div>
                   <span className={`radar-duration-tag ${isFreeAllDay ? "duration-allday" : ""}`}>
-                    {isFreeAllDay ? "✨ Free Rest of Day" : `Free: ${room.freeSlotsCount} slot${room.freeSlotsCount > 1 ? "s" : ""}`}
+                    {isFreeAllDay ? (
+                      <>
+                        <Sparkles size={12} aria-hidden style={{ verticalAlign: "-2px", marginRight: 3 }} />
+                        Free Rest of Day
+                      </>
+                    ) : (
+                      `Free: ${room.freeSlotsCount} slot${room.freeSlotsCount > 1 ? "s" : ""}`
+                    )}
                   </span>
                 </div>
 
