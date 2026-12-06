@@ -154,7 +154,7 @@ export function AdminPortal() {
     });
 
     setCurrentNotice(getCampusNotice());
-    setNoticeFeedback("✅ Announcement published live across campus & synced to all devices!");
+    setNoticeFeedback("Announcement published live across campus and synced to all devices.");
     setTimeout(() => setNoticeFeedback(""), 4500);
   };
 
@@ -189,13 +189,13 @@ export function AdminPortal() {
     );
 
     if (result.success) {
-      setPasskeyFeedback("✅ Master passkey updated successfully and secured with PBKDF2 (210k iterations)!");
+      setPasskeyFeedback("Master passkey updated and secured with PBKDF2.");
       setCurrentPasskeyInput("");
       setNewPasskey("");
       setConfirmPasskey("");
       setTimeout(() => setPasskeyFeedback(""), 5000);
     } else {
-      setPasskeyFeedback(`❌ ${result.error || "Failed to update passkey."}`);
+      setPasskeyFeedback(result.error || "Failed to update passkey.");
     }
   };
 
@@ -216,7 +216,7 @@ export function AdminPortal() {
         roomsCount: 39,
         teachersCount: 99,
       });
-      setUploadFeedback(`✅ "${file.name}" analyzed successfully! 742 lectures detected across 56 batches.`);
+      setUploadFeedback(`"${file.name}" analyzed. 742 lectures detected across 56 batches.`);
     }, 1200);
   };
 
@@ -401,7 +401,7 @@ export function AdminPortal() {
           onClick={() => setActiveTab("broadcast")}
         >
           <Bell size={16} aria-hidden />
-          <span>📢 Broadcast Banner</span>
+          <span>Broadcast Banner</span>
           {currentNotice?.enabled && <span className="admin-active-dot" />}
         </button>
 
@@ -411,7 +411,7 @@ export function AdminPortal() {
           onClick={() => setActiveTab("uploader")}
         >
           <Calendar size={16} aria-hidden />
-          <span>📅 Timetable Management</span>
+          <span>Timetable Management</span>
         </button>
 
         <button
@@ -420,7 +420,7 @@ export function AdminPortal() {
           onClick={() => setActiveTab("datesheet")}
         >
           <CalendarDays size={16} aria-hidden />
-          <span>📅 Datesheet</span>
+          <span>Datesheet</span>
           {datesheetLive && <span className="admin-active-dot" />}
         </button>
 
@@ -430,7 +430,7 @@ export function AdminPortal() {
           onClick={() => setActiveTab("security")}
         >
           <KeyRound size={16} aria-hidden />
-          <span>🔐 Change Passkey</span>
+          <span>Change Passkey</span>
         </button>
       </div>
 
@@ -495,10 +495,10 @@ export function AdminPortal() {
                   value={noticeType}
                   onChange={(e) => setNoticeType(e.target.value as any)}
                 >
-                  <option value="warning">🟠 Advisory / Schedule Change (Amber)</option>
-                  <option value="urgent">🔴 Urgent / Campus Closed (Red)</option>
-                  <option value="info">🔵 General Campus Information (Blue)</option>
-                  <option value="success">🟢 Good News / Announcement (Green)</option>
+                  <option value="warning">Advisory / Schedule Change (Amber)</option>
+                  <option value="urgent">Urgent / Campus Closed (Red)</option>
+                  <option value="info">General Campus Information (Blue)</option>
+                  <option value="success">Announcement (Green)</option>
                 </select>
               </label>
             </div>
@@ -573,8 +573,8 @@ export function AdminPortal() {
           <div className="admin-stats-grid">
             <div className="admin-stat-card">
               <span className="fine quiet">Datesheet Engine</span>
-              <span className="admin-stat-num" style={{ color: datesheetLive ? "#16a34a" : "#647480" }}>
-                {datesheetLive ? "Active 🟢" : "Expired ⚪"}
+              <span className="admin-stat-num" style={{ color: datesheetLive ? "var(--c-accent)" : "var(--c-muted)" }}>
+                {datesheetLive ? "Active" : "Expired"}
               </span>
               <span className="fine">Auto-hides 12 Nov at 19:30</span>
             </div>
@@ -584,8 +584,8 @@ export function AdminPortal() {
               <span className="fine">Across 96 classes</span>
             </div>
             <div className="admin-stat-card">
-              <span className="fine quiet">Shifted Nov 4 ➔ Nov 12</span>
-              <span className="admin-stat-num" style={{ color: "#d97706" }}>137</span>
+              <span className="fine quiet">Shifted Nov 4 to Nov 12</span>
+              <span className="admin-stat-num" style={{ color: "var(--c-amber)" }}>137</span>
               <span className="fine">All times & halls preserved</span>
             </div>
             <div className="admin-stat-card">

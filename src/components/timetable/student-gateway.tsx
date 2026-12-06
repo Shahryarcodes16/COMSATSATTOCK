@@ -253,7 +253,7 @@ export function StudentGateway({
           }
         }
 
-        setSuccessMsg(`Welcome back, ${res.session.profile.fullName}! Unlocking campus workspace...`);
+        setSuccessMsg(`Welcome back, ${res.session.profile.fullName}. Signing in...`);
         setTimeout(() => {
           onAuthenticated(res.session!);
         }, 900);
@@ -872,7 +872,7 @@ export function StudentGateway({
 
               {devPreviewCode && (
                 <div style={{ background: "#fef3c7", border: "1px solid #f59e0b", padding: "0.6rem 0.85rem", borderRadius: "0.6rem", fontSize: "0.8rem", color: "#92400e", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span>💡 Preview Code: <strong>{devPreviewCode}</strong></span>
+                  <span>Preview Code: <strong>{devPreviewCode}</strong></span>
                   <button
                     type="button"
                     onClick={() => setVerificationCode(devPreviewCode)}
@@ -953,7 +953,7 @@ export function StudentGateway({
                 disabled={loading || verificationCode.trim().length !== 6 || password.length < 6}
               >
                 {loading ? <RefreshCw size={18} className="spin" /> : <Sparkles size={18} />}
-                <span>{loading ? "Verifying & Unlocking..." : "Verify Code & Unlock Campus Workspace"}</span>
+                <span>{loading ? "Verifying..." : "Verify & Create Account"}</span>
               </button>
 
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8, fontSize: "0.8rem" }}>
@@ -1048,7 +1048,7 @@ export function StudentGateway({
                 disabled={loading}
               >
                 {loading ? <RefreshCw size={18} className="spin" /> : <ArrowRight size={18} />}
-                <span>{loading ? "Authenticating..." : "Sign In & Open Workspace"}</span>
+                <span>{loading ? "Signing in..." : "Sign in"}</span>
               </button>
 
               <div style={{ display: "flex", justifyContent: "center", alignItems: "center", fontSize: "0.82rem", marginTop: 4 }}>

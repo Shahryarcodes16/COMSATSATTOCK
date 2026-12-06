@@ -8,6 +8,7 @@ import {
   Clock,
   DoorOpen,
   GraduationCap,
+  MapPin,
   Megaphone,
   MessageSquareText,
   RefreshCw,
@@ -320,7 +321,7 @@ export function TeacherMessagesView() {
               <div className="tm-teacher-name-row">
                 <strong>{c.teacherName}</strong>
                 <span className="tm-status-pill cancelled">
-                  {isTodayItem ? "❌ Cancelled Today" : `❌ Cancelled (${dayLabel})`}
+                  {isTodayItem ? "Cancelled Today" : `Cancelled (${dayLabel})`}
                 </span>
               </div>
               <span className="tm-meta-line">
@@ -351,8 +352,9 @@ export function TeacherMessagesView() {
           <span className="tm-impact-student">
             Students of <strong>{c.batchName}</strong> do not need to attend this slot.
           </span>
-          <span className="tm-impact-room">
-            🟢 Venue <strong>{c.roomName || "Classroom"}</strong> is FREE
+          <span className="tm-impact-room" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <DoorOpen size={14} aria-hidden />
+            <span>Venue <strong>{c.roomName || "Classroom"}</strong> is free</span>
           </span>
         </div>
 
@@ -461,8 +463,9 @@ export function TeacherMessagesView() {
         )}
 
         <div className="tm-impact-strip">
-          <span className="tm-impact-room">
-            📍 Venue: <strong>{rName}</strong>
+          <span className="tm-impact-room" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <MapPin size={14} aria-hidden />
+            <span>Venue: <strong>{rName}</strong></span>
           </span>
         </div>
 

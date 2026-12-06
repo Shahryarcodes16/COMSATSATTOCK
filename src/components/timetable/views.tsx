@@ -480,17 +480,13 @@ export function TodayView() {
 
       <section className="campus-overview">
         <div className="overview-copy">
-          <span className="campus-badge">
-            <GraduationCap size={16} aria-hidden />
-            Attock campus timetable
-          </span>
           <h2>
             Today&apos;s campus schedule
           </h2>
           <p>Check your next lecture, inspect free rooms and labs, or browse batch and faculty timetables.</p>
           <div className="overview-actions">
             <button type="button" className="btn solid tap" onClick={() => setView("rooms")}>
-              <Zap size={16} aria-hidden />
+              <DoorOpen size={16} aria-hidden />
               Free rooms right now
             </button>
             <button type="button" className="btn" onClick={() => setView("batches")}>
@@ -508,7 +504,6 @@ export function TodayView() {
             Islamabad time
           </p>
           <p className="display">{clock.phase === "loading" ? "–:–" : clockFace(now)}</p>
-          <span className="clock-zone">PKT · UTC+5</span>
           <p className="clock-state">{clock.headline}</p>
           <span className="clock-detail">{clock.detail}</span>
         </div>
@@ -516,54 +511,42 @@ export function TodayView() {
       <section className="overview-availability" aria-label="Campus availability">
         <div className="availability-heading">
           <div>
-            <p className="eyebrow">Choose a day & lecture</p>
-            <h2>Find your window</h2>
+            <p className="eyebrow">{availabilityWindow} · {rangeLabel(slot)}</p>
+            <h2>Availability by slot</h2>
           </div>
           <span className="fine">Free means no class is listed in the published timetable.</span>
         </div>
         <DaySlotBar />
-        <div className="availability-context" aria-live="polite" aria-atomic="true">
-          <span className="availability-mode">
-            <Clock size={14} aria-hidden />
-            {currentLecture ? "Current lecture" : "Selected timetable slot"}
-          </span>
-          <p>
-            Counts below are for <strong>{availabilityWindow}</strong>, {rangeLabel(slot)} PKT.
-          </p>
-        </div>
         <div className="stats">
           <button type="button" className="stat tap" onClick={() => setView("batches")}>
             <span className="stat-icon">
-              <Users size={20} aria-hidden />
+              <Users size={18} aria-hidden />
             </span>
             <div>
               <b>{ready ? cell.length : "—"}</b>
               <span>Batch listings</span>
-              <small className="stat-window">{availabilityWindow} · {rangeLabel(slot)}</small>
             </div>
-            <ArrowUpRight size={18} aria-hidden />
+            <ArrowUpRight size={17} aria-hidden />
           </button>
           <button type="button" className="stat tap" onClick={() => setView("rooms")}>
             <span className="stat-icon">
-              <DoorOpen size={20} aria-hidden />
+              <DoorOpen size={18} aria-hidden />
             </span>
             <div>
               <b>{ready ? rooms.length - busyRooms.size : "—"}</b>
               <span>Rooms free</span>
-              <small className="stat-window">{availabilityWindow} · {rangeLabel(slot)}</small>
             </div>
-            <ArrowUpRight size={18} aria-hidden />
+            <ArrowUpRight size={17} aria-hidden />
           </button>
           <button type="button" className="stat tap" onClick={() => setView("faculty")}>
             <span className="stat-icon">
-              <GraduationCap size={20} aria-hidden />
+              <GraduationCap size={18} aria-hidden />
             </span>
             <div>
               <b>{ready ? teachers.length - busyTeachers.size : "—"}</b>
               <span>Faculty free</span>
-              <small className="stat-window">{availabilityWindow} · {rangeLabel(slot)}</small>
             </div>
-            <ArrowUpRight size={18} aria-hidden />
+            <ArrowUpRight size={17} aria-hidden />
           </button>
         </div>
       </section>

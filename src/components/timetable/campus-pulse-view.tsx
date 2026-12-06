@@ -98,7 +98,7 @@ export function CampusPulseView({ rawTimetable }: CampusPulseViewProps) {
             </span>
             <div>
               <div className="beacon-title-row">
-                <h3>Campus Pulse Live Telemetry</h3>
+                <h3>Campus Pulse</h3>
                 <span className={`pulse-status-tag ${phaseDetails.badgeClass}`}>
                   {phaseDetails.title}
                 </span>
@@ -203,14 +203,14 @@ export function CampusPulseView({ rawTimetable }: CampusPulseViewProps) {
 
                   {cls.isCancelled ? (
                     <span className="status-pill cancelled">
-                      CANCELLED BY FACULTY (ROOM FREED)
+                      Cancelled (Room Free)
                     </span>
                   ) : cls.isMakeup ? (
                     <span className="status-pill makeup">
-                      <Sparkles size={11} /> ARRANGED MAKEUP
+                      <Sparkles size={11} /> Makeup Class
                     </span>
                   ) : (
-                    <span className="status-pill regular">IN SESSION</span>
+                    <span className="status-pill regular">In Session</span>
                   )}
                 </div>
 

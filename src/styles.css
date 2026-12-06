@@ -15257,3 +15257,34 @@ article.mini.makeup-class .mini-label > span:first-child {
     max-width: none;
   }
 }
+
+/* ==========================================================================
+   Unified Card, Button, and Spacing Rhythm Across All Views
+   ========================================================================== */
+.panel,
+.admin-stat-card,
+.admin-tab-content,
+.tm-card,
+.pulse-banner-card,
+.metric-card,
+.active-class-card,
+.event-timeline-item,
+.stat {
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+}
+
+.admin-nav-tab,
+.tm-tab-btn,
+.btn {
+  border-radius: var(--r-md);
+}
+
+.admin-nav-tab.active,
+.tm-tab-btn.active {
+  background: var(--c-brass-soft);
+  color: var(--c-accent);
+  border-color: var(--c-accent);
+}
