@@ -868,7 +868,7 @@ export function StudentAuthModal({
                   )}
 
                   <div className="fine quiet" style={{ fontSize: "0.8rem", color: "var(--muted, #64748b)", margin: "4px 0" }}>
-                    🛡️ A secure 6-digit verification code will be dispatched to your official student Gmail inbox to verify identity.
+                    A 6-digit verification code will be sent to your official student Gmail inbox to verify your identity.
                   </div>
 
                   <button

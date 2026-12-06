@@ -288,7 +288,7 @@ export async function broadcastCancellationPush(cancellation: ClassCancellationR
 
   if (targetSubs.length === 0) return 0;
 
-  const title = `🚨 Lecture Cancelled: ${cancellation.subjectName}`;
+  const title = `Lecture Cancelled: ${cancellation.subjectName}`;
   const body = `${cancellation.teacherName} cancelled ${cancellation.targetDateLabel || "lecture"} in ${cancellation.roomName} (${cancellation.batchName}).`;
 
   let sent = 0;
@@ -340,7 +340,7 @@ export async function broadcastMakeupPush(makeup: MakeupClassRecord): Promise<nu
   const teacherName = makeup.teacher >= 0 ? teachers[makeup.teacher] : "Faculty";
   const batchName = makeup.batch >= 0 ? batches[makeup.batch] : "Class";
 
-  const title = `⭐ Make-up Class: ${subName}`;
+  const title = `Make-up Class: ${subName}`;
   const body = `Scheduled in ${roomName} on ${makeup.targetDateLabel || "upcoming date"} with ${teacherName} (${batchName}).`;
 
   let sent = 0;
@@ -384,7 +384,7 @@ export async function sendTestPushToEndpoint(endpoint: string): Promise<boolean>
   if (!sub) return false;
 
   return sendWebPush(sub, {
-    title: "🔔 FORTIS Background Push Active!",
+    title: "FORTIS Background Push Active",
     body: "Success! Real-time alerts will reach your phone lock screen even when this app is completely closed.",
     tag: "test-bg-push",
     data: { url: "/" },
@@ -534,13 +534,13 @@ export async function dispatchUpcomingClassReminders(referenceDate: Date = new D
 
         const title =
           sub.userType === "faculty"
-            ? `🔔 Teaching in ${leadMins}m: ${subName}`
-            : `🔔 Class in ${leadMins}m: ${subName}`;
+            ? `Teaching in ${leadMins}m: ${subName}`
+            : `Class in ${leadMins}m: ${subName}`;
 
         const body =
           sub.userType === "faculty"
-            ? `📍 ${roomName} with ${batchName} (${slotDef.start} – ${slotDef.end})`
-            : `📍 ${roomName}${teacherName ? ` · 👤 ${teacherName}` : ""} (${slotDef.start} – ${slotDef.end})`;
+            ? `${roomName} with ${batchName} (${slotDef.start} – ${slotDef.end})`
+            : `${roomName}${teacherName ? ` · ${teacherName}` : ""} (${slotDef.start} – ${slotDef.end})`;
 
         const ok = await sendWebPush(sub, {
           title,

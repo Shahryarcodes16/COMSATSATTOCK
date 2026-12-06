@@ -138,7 +138,7 @@ export function ConflictResolverModal({
               disabled={autoResolving}
             >
               <Zap size={15} />
-              <span>{autoResolving ? "Resolving..." : "⚡ Auto-Resolve All Clashes"}</span>
+              <span>{autoResolving ? "Resolving..." : "Auto-Resolve All Clashes"}</span>
             </button>
           )}
         </div>

@@ -434,7 +434,7 @@ export function TeacherMessagesView() {
             <div>
               <div className="tm-teacher-name-row">
                 <strong>{tName}</strong>
-                <span className="tm-status-pill makeup">⭐ Make-up Class Arranged</span>
+                <span className="tm-status-pill makeup">Make-up Class Arranged</span>
                 {isMakeupForToday(m, refDate) && <span className="tm-today-pill">Today</span>}
               </div>
               <span className="tm-meta-line">

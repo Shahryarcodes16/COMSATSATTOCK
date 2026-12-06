@@ -55,13 +55,13 @@ export function NextClassPanel() {
         <div className={`next-content ${cancellationRecord ? "cancelled-next-panel-card" : ""}`}>
           {cancellationRecord && (
             <div className="next-cancellation-strip">
-              <span className="cancellation-badge-text">🚨 CLASS CANCELLED BY INSTRUCTOR</span>
+              <span className="cancellation-badge-text">CLASS CANCELLED BY INSTRUCTOR</span>
               <p className="cancellation-reason-text">
                 {cancellationRecord.teacherName || (next.entry.teacher >= 0 ? teachers[next.entry.teacher] : "Faculty")} cancelled this class.
                 {cancellationRecord.reason ? ` Reason: "${cancellationRecord.reason}"` : ""}
               </p>
               <div className="room-freed-badge">
-                🟢 Venue <strong>{rooms[next.entry.room] || cancellationRecord.roomName}</strong> is now FREE
+                Venue <strong>{rooms[next.entry.room] || cancellationRecord.roomName}</strong> is now FREE
               </div>
             </div>
           )}
@@ -69,7 +69,7 @@ export function NextClassPanel() {
           {next.entry.isHecTest && !cancellationRecord && (
             <div className="next-makeup-strip" style={{ borderColor: "var(--c-accent)" }}>
               <span className="next-makeup-pill" style={{ background: "var(--c-accent)", color: "#fff" }}>
-                📝 HEC COMPETENCY TEST
+                HEC COMPETENCY TEST
               </span>
             </div>
           )}
@@ -77,7 +77,7 @@ export function NextClassPanel() {
           {next.entry.isMakeup && !cancellationRecord && (
             <div className="next-makeup-strip">
               <span className="next-makeup-pill">
-                ⭐ MAKE-UP CLASS ARRANGED
+                MAKE-UP CLASS ARRANGED
               </span>
               {next.entry.makeupNote && (
                 <p className="next-makeup-note">

@@ -804,7 +804,7 @@ export function TimetableManagement() {
                       onClick={() => setShowConflictResolver(true)}
                     >
                       <Sparkles size={14} />
-                      <span>⚡ Smart Conflict Auto-Resolver</span>
+                      <span>Conflict Auto-Resolver</span>
                     </button>
                   </div>
                   {validation.clashes.map((c) => (

@@ -136,7 +136,7 @@ export function getHecSessionTimeInfo(session: HecSession, now?: Date | null): E
   if (current >= sessionEnd) {
     return {
       status: "completed",
-      badgeLabel: "Concluded ✔️",
+      badgeLabel: "Concluded",
       timeRemaining: "Session concluded",
       isToday,
     };
@@ -146,7 +146,7 @@ export function getHecSessionTimeInfo(session: HecSession, now?: Date | null): E
     const minsLeft = Math.round((sessionEnd - current) / 60000);
     return {
       status: "in_progress",
-      badgeLabel: "In Progress 📝",
+      badgeLabel: "In Progress",
       timeRemaining: `${minsLeft} min${minsLeft === 1 ? "" : "s"} left`,
       isToday: true,
     };
@@ -288,7 +288,7 @@ export function getExamTimeInfo(exam: ExamEntry, now?: Date | null): ExamTimeInf
   if (current >= examEnd) {
     return {
       status: "completed",
-      badgeLabel: "Completed ✔️",
+      badgeLabel: "Completed",
       timeRemaining: "Paper concluded",
       isToday,
     };
@@ -298,7 +298,7 @@ export function getExamTimeInfo(exam: ExamEntry, now?: Date | null): ExamTimeInf
     const minsLeft = Math.round((examEnd - current) / 60000);
     return {
       status: "in_progress",
-      badgeLabel: "In Progress 📝",
+      badgeLabel: "In Progress",
       timeRemaining: `${minsLeft} min${minsLeft === 1 ? "" : "s"} left`,
       isToday: true,
     };

@@ -246,9 +246,9 @@ export function FacultyOfficeHours() {
                           title={`${st.label} (${st.start} – ${st.end}): ${
                             isFree
                               ? st.isCancelled
-                                ? `🟢 Free for Office Consultation (${st.subjectName || "Lecture"} Cancelled)`
-                                : "🟢 Free for Office Consultation"
-                              : `🔴 Teaching ${st.subjectName} in ${st.roomName || "Classroom"}`
+                                ? `Free for Office Consultation (${st.subjectName || "Lecture"} Cancelled)`
+                                : "Free for Office Consultation"
+                              : `Teaching ${st.subjectName} in ${st.roomName || "Classroom"}`
                           }`}
                         >
                           <div className="office-cell-header">
@@ -269,10 +269,10 @@ export function FacultyOfficeHours() {
                               <span className="office-teach-sub" title={st.subjectName}>
                                 {st.subjectName}
                               </span>
-                              <span className="office-teach-room">📍 {st.roomName || "Room TBA"}</span>
+                              <span className="office-teach-room">{st.roomName || "Room TBA"}</span>
                               {st.batchName && (
                                 <span className="office-teach-batch" title={st.batchName}>
-                                  👥 {st.batchName}
+                                  {st.batchName}
                                 </span>
                               )}
                             </div>

@@ -142,7 +142,7 @@ export function QuickShareImportModal({
             </div>
             <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
               <div className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                {!hasFriday ? "🎉 Free Friday" : "Full Week"}
+                {!hasFriday ? "Free Friday" : "Full Week"}
               </div>
               <div className="text-[11px] text-emerald-600/80 dark:text-emerald-400/80">0 Clashes</div>
             </div>

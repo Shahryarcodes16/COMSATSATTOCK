@@ -265,7 +265,7 @@ export function DayRadar({ schedule, initialDay, onOpenClass }: DayRadarProps) {
                     {item.fromLabel} – {item.toLabel}
                   </div>
                   <div className="text-[10px] text-muted-foreground/80 mt-2 bg-muted/40 p-1.5 rounded-lg">
-                    💡 Perfect window for library or cafeteria
+                    Good window for library or study
                   </div>
                 </div>
               );
@@ -324,11 +324,11 @@ export function DayRadar({ schedule, initialDay, onOpenClass }: DayRadarProps) {
                       </span>
                     ) : entry.isHecTest ? (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-600">
-                        📝 HEC TEST
+                        HEC Test
                       </span>
                     ) : entry.isMakeup ? (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-600">
-                        ⚡ MAKEUP
+                        Makeup
                       </span>
                     ) : (
                       <span className="text-[10px] font-semibold text-muted-foreground">

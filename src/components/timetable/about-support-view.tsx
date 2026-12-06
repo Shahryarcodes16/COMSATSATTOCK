@@ -153,7 +153,7 @@ export function AboutSupportView() {
           <div className="developer-avatar-wrap">
             <div className="developer-avatar">MS</div>
             <span className="developer-verified-badge" title="Verified Creator & Developer">
-              🎓
+              <GraduationCap size={13} aria-hidden />
             </span>
           </div>
           <div className="developer-header-info">

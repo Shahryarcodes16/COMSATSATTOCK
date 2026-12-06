@@ -141,7 +141,7 @@ function ScheduleImageModal({
                   onClick={() => setFormat("wallpaper")}
                 >
                   <Smartphone size={15} aria-hidden />
-                  <span>📱 Phone Wallpaper (9:16)</span>
+                  <span>Phone Wallpaper (9:16)</span>
                 </button>
                 <button
                   type="button"
@@ -149,7 +149,7 @@ function ScheduleImageModal({
                   onClick={() => setFormat("card")}
                 >
                   <Table size={15} aria-hidden />
-                  <span>💬 WhatsApp Card</span>
+                  <span>WhatsApp Card</span>
                 </button>
               </div>
             </div>

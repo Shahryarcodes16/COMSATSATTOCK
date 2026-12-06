@@ -223,7 +223,7 @@ export function CampusNoticeBanner() {
       if (markCancellationNotified(c.id)) {
         const slotDef = SLOTS[c.slot];
         const slotLabel = slotDef ? `${slotDef.label} (${slotDef.start})` : `Slot ${c.slot + 1}`;
-        sendSystemNotification(`🚨 Lecture Cancelled: ${c.subjectName}`, {
+        sendSystemNotification(`Lecture Cancelled: ${c.subjectName}`, {
           body: `${c.teacherName} cancelled ${c.batchName} (${slotLabel}). ${c.reason || ""}`.trim(),
           playChime: true,
           tag: `cancel_${c.id}`,
@@ -238,7 +238,7 @@ export function CampusNoticeBanner() {
         const sName = subjects[m.subject] || "Make-up Class";
         const bName = batches[m.batch] || "";
         const rName = rooms[m.room] || "Campus";
-        sendSystemNotification(`⭐ Make-up Class Scheduled: ${sName}`, {
+        sendSystemNotification(`Make-up Class Scheduled: ${sName}`, {
           body: `${tName} scheduled ${bName} (${m.targetDateLabel || DAYS[m.day]} ${slotLabel}) in ${rName}.`,
           playChime: true,
           tag: `makeup_${m.id}`,

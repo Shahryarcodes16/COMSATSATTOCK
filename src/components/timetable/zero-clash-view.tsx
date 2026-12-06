@@ -270,12 +270,12 @@ export function ZeroClashView({ onAppliedSchedule }: ZeroClashViewProps) {
                 <div>
                   <h3 style={{ margin: 0, fontSize: "1.25rem", fontWeight: 800 }}>
                     {results.filter((r) => r.isClashFree).length > 0 ? (
-                      <span style={{ color: "#16a34a" }}>
-                        🎉 Found {results.filter((r) => r.isClashFree).length} 100% Conflict-Free Schedules!
+                      <span style={{ color: "var(--c-accent)" }}>
+                        Found {results.filter((r) => r.isClashFree).length} Conflict-Free Schedules
                       </span>
                     ) : (
-                      <span style={{ color: "#ea580c" }}>
-                        ⚠️ Timetable Constraint: Showing Nearest Options with Minimal Clashes
+                      <span style={{ color: "var(--c-amber)" }}>
+                        Timetable Constraint: Showing Nearest Options with Minimal Clashes
                       </span>
                     )}
                   </h3>
@@ -306,15 +306,15 @@ export function ZeroClashView({ onAppliedSchedule }: ZeroClashViewProps) {
                             </span>
                           )}
                           {res.hasFreeFriday && (
-                            <span className="zero-clash-badge-friday">🏖️ Free Friday</span>
+                            <span className="zero-clash-badge-friday">Free Friday</span>
                           )}
                         </div>
                         <div className="zero-clash-option-metrics">
-                          <span>📅 {res.activeDays} Days/Week</span>
+                          <span>{res.activeDays} Days/Week</span>
                           <span>•</span>
-                          <span>⏱️ {res.gapSlots} Waiting Gap Slot{res.gapSlots !== 1 ? "s" : ""}</span>
+                          <span>{res.gapSlots} Waiting Gap Slot{res.gapSlots !== 1 ? "s" : ""}</span>
                           <span>•</span>
-                          <span>📚 {res.entries.length} Total Weekly Lectures</span>
+                          <span>{res.entries.length} Total Weekly Lectures</span>
                         </div>
                       </div>
 

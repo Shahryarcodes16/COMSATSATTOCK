@@ -75,11 +75,11 @@ export function WeekGrid({ list, focusDay, liveDay, liveSlot, caption, onDayChan
           <div className="mini-label">
             <span>
               {cancelled
-                ? "❌ Cancelled"
+                ? "Cancelled"
                 : entry.isHecTest
-                  ? "📝 HEC Test"
+                  ? "HEC Test"
                   : entry.isMakeup
-                    ? "⭐ Makeup Class"
+                    ? "Makeup Class"
                     : entry.repeater
                       ? "Repeater"
                       : lab

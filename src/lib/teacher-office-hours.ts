@@ -228,7 +228,7 @@ function computeTeacherLiveStatus(
 
         return {
           state: "free_now",
-          headline: "🟢 Free in Office Right Now!",
+          headline: "Free in Office Right Now",
           detail: `Available for consultation until ${freeUntilTime}`,
           freeUntil: freeUntilTime,
           nextClass: nextTeachSlot
