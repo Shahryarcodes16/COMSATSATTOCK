@@ -258,10 +258,53 @@ export function useClassNotificationScheduler() {
       }
     };
 
-    // Run immediately and every 30 seconds
+    // Run immediately, every 30s, and whenever the user unlocks or returns to the Android app
     checkAlarms();
     const interval = setInterval(checkAlarms, 30_000);
-    return () => clearInterval(interval);
+
+    const handleWakeup = () => {
+      if (document.visibilityState === "visible") {
+        checkAlarms();
+      }
+    };
+    const handleSwMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === "FORTIS_PUSH_SUBSCRIPTION_CHANGED") {
+        const s = getStoredNotificationSettings();
+        if (s.enabled && isNotificationSupported() && Notification.permission === "granted") {
+          const fac = getActiveFacultySession();
+          if (fac?.profile?.teacherId !== null && fac?.profile?.teacherId !== undefined) {
+            subscribeToWebPush({
+              userType: "faculty",
+              teacherId: fac.profile.teacherId,
+              leadMinutes: fac.profile.notificationLeadMins || s.leadMinutes || 10,
+            }).catch(() => {});
+          } else {
+            const customSched = s.source === "custom" ? loadCustomSchedule() : null;
+            subscribeToWebPush({
+              userType: "student",
+              batchId: resolvedBatchId,
+              customSchedule: customSched,
+              leadMinutes: s.leadMinutes,
+            }).catch(() => {});
+          }
+        }
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleWakeup);
+    window.addEventListener("focus", checkAlarms);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", handleSwMessage);
+    }
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleWakeup);
+      window.removeEventListener("focus", checkAlarms);
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.removeEventListener("message", handleSwMessage);
+      }
+    };
   }, [pinnedBatch]);
 }
 
@@ -610,6 +653,22 @@ export function NotificationSettingsModal({ onClose }: { onClose: () => void }) 
                 </span>
               </div>
             )}
+
+          {typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent) && (
+            <div
+              className="notif-warning-banner"
+              style={{
+                background: "var(--c-brass-soft)",
+                borderColor: "var(--c-line)",
+                color: "var(--c-ink)",
+              }}
+            >
+              <Smartphone size={16} aria-hidden />
+              <span>
+                <strong>Android Alerts:</strong> Install FORTIS to your Home Screen and keep Chrome Notifications &amp; Background Data enabled for reliable lock-screen reminders.
+              </span>
+            </div>
+          )}
 
           {/* Lead time setting */}
           <div className="notif-setting-section">

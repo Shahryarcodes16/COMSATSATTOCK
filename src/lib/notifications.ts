@@ -177,11 +177,22 @@ export async function sendSystemNotification(
   }
 
   const notificationOptions: NotificationOptions = {
-    icon: "/crest.png",
+    icon: "/pwa-192x192.png",
     badge: "/crest.png",
-    // @ts-expect-error vibrate is standard in web notification options
+    // @ts-expect-error vibrate & renotify are standard in web notification options
     vibrate: [200, 100, 200],
+    renotify: true,
+    timestamp: Date.now(),
     ...notifOpts,
+  };
+
+  const swNotificationOptions: NotificationOptions = {
+    ...notificationOptions,
+    // @ts-expect-error actions is supported on ServiceWorker showNotification (Android Chrome)
+    actions: [
+      { action: "open", title: "View Schedule" },
+      { action: "dismiss", title: "Dismiss" },
+    ],
   };
 
   try {
@@ -202,7 +213,7 @@ export async function sendSystemNotification(
       }
 
       if (reg && typeof reg.showNotification === "function") {
-        await reg.showNotification(title, notificationOptions);
+        await reg.showNotification(title, swNotificationOptions);
         return true;
       }
     }
@@ -217,7 +228,7 @@ export async function sendSystemNotification(
       if ("serviceWorker" in navigator) {
         const reg = await registerNotificationServiceWorker();
         if (reg && typeof reg.showNotification === "function") {
-          await reg.showNotification(title, notificationOptions);
+          await reg.showNotification(title, swNotificationOptions);
           return true;
         }
       }

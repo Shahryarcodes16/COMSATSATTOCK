@@ -1,8 +1,8 @@
 // FORTIS — CUI Attock Smart Timetable & Academic Companion
 // PWA Service Worker: Offline Caching Engine & Push Notification Service
-const SW_VERSION = 'fortis-pwa-v2.5';
-const SHELL_CACHE = 'fortis-shell-v2.5';
-const DATA_CACHE = 'fortis-data-v2.5';
+const SW_VERSION = 'fortis-pwa-v2.6';
+const SHELL_CACHE = 'fortis-shell-v2.6';
+const DATA_CACHE = 'fortis-data-v2.6';
 
 // Essential core shell assets to pre-cache on install for instant offline boot
 const PRECACHE_ASSETS = [
@@ -161,11 +161,13 @@ self.addEventListener('fetch', (event) => {
 });
 
 // =========================================================================
-// Web Push Notifications & Notification Clicks
+// Web Push Notifications & Notification Clicks (Android & Desktop PWA)
 // =========================================================================
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  if (event.action === 'dismiss') return;
+
   const targetUrl =
     event.notification.data && event.notification.data.url
       ? event.notification.data.url
@@ -192,15 +194,21 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 self.addEventListener('push', (event) => {
-  let title = '🔔 CUI Attock Class Alert';
+  let title = 'FORTIS — Class Reminder';
   let options = {
     body: 'Upcoming lecture reminder',
-    icon: '/crest.png',
+    icon: '/pwa-192x192.png',
     badge: '/crest.png',
     vibrate: [200, 100, 200],
+    timestamp: Date.now(),
     data: { url: '/' },
     tag: 'cui-class-reminder',
     renotify: true,
+    requireInteraction: false,
+    actions: [
+      { action: 'open', title: 'View Schedule' },
+      { action: 'dismiss', title: 'Dismiss' },
+    ],
   };
 
   if (event.data) {
@@ -210,9 +218,11 @@ self.addEventListener('push', (event) => {
       options = {
         ...options,
         ...data,
-        icon: data.icon || '/crest.png',
+        icon: data.icon || '/pwa-192x192.png',
         badge: data.badge || '/crest.png',
         vibrate: data.vibrate || [200, 100, 200],
+        timestamp: data.timestamp || Date.now(),
+        renotify: data.renotify !== undefined ? data.renotify : true,
         data: data.data || { url: '/' },
       };
     } catch {
@@ -221,6 +231,17 @@ self.addEventListener('push', (event) => {
   }
 
   event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  // Notify any open FORTIS client so it can re-register the rotated Android push endpoint
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        client.postMessage({ type: 'FORTIS_PUSH_SUBSCRIPTION_CHANGED' });
+      }
+    })
+  );
 });
 
 self.addEventListener('message', (event) => {
