@@ -77,6 +77,17 @@ import {
   getClassCancellations,
 } from "@/lib/campus-pulse";
 import { HEC_SCHEDULE, getHecSessionTimeInfo, type HecSession } from "@/lib/datesheet";
+import { NotificationBellButton } from "@/components/timetable/notification-modal";
+import {
+  dispatchInAppToast,
+  getNotificationPermission,
+  getStoredNotificationSettings,
+  registerNotificationServiceWorker,
+  requestNotificationPermission,
+  saveNotificationSettings,
+  sendSystemNotification,
+} from "@/lib/notifications";
+import { subscribeToWebPush } from "@/lib/push-client";
 
 export function FacultyWorkspaceView({
   activeSection,
@@ -133,6 +144,10 @@ export function FacultyWorkspaceView({
   const [copiedNotice, setCopiedNotice] = useState(false);
   const [leadMins, setLeadMins] = useState(facultySession?.profile?.notificationLeadMins || 10);
   const [updatingLead, setUpdatingLead] = useState(false);
+  const [facultyAlertsEnabled, setFacultyAlertsEnabled] = useState(() => {
+    const s = getStoredNotificationSettings();
+    return s.enabled && getNotificationPermission() === "granted";
+  });
 
   // Booking Modal State for arranging a makeup class
   const [bookingModalState, setBookingModalState] = useState<{
@@ -275,9 +290,55 @@ export function FacultyWorkspaceView({
     return list;
   }, [comparison]);
 
+  // Handle enabling/disabling faculty pre-class & push alerts
+  const handleToggleFacultyAlerts = async () => {
+    const stored = getStoredNotificationSettings();
+    if (!facultyAlertsEnabled) {
+      let perm = getNotificationPermission();
+      if (perm !== "granted") {
+        perm = await requestNotificationPermission();
+      }
+      if (perm === "granted") {
+        const validLead: 5 | 10 | 15 = leadMins === 5 ? 5 : leadMins === 15 ? 15 : 10;
+        const next = { ...stored, enabled: true, leadMinutes: validLead };
+        saveNotificationSettings(next);
+        setFacultyAlertsEnabled(true);
+        await registerNotificationServiceWorker();
+        if (facultySession?.profile?.teacherId !== null && facultySession?.profile?.teacherId !== undefined) {
+          subscribeToWebPush({
+            userType: "faculty",
+            teacherId: facultySession.profile.teacherId,
+            leadMinutes: validLead,
+          }).catch(() => {});
+        }
+        await sendSystemNotification("Faculty Class Reminders Active", {
+          body: `You will be notified ${validLead} minutes before each lecture starts.`,
+          playChime: next.sound,
+        });
+        dispatchInAppToast({
+          title: "Faculty Reminders Activated",
+          body: `Alerts set for ${validLead} minutes before your lectures.`,
+          kind: "reminder",
+        });
+      } else {
+        dispatchInAppToast({
+          title: "Browser Permission Blocked",
+          body: "Allow notifications in your browser settings for lock-screen alerts. In-app banners remain active.",
+          kind: "warning",
+        });
+      }
+    } else {
+      saveNotificationSettings({ ...stored, enabled: false });
+      setFacultyAlertsEnabled(false);
+    }
+  };
+
   // Handle lead time update
   const handleUpdateLeadTime = async (mins: number) => {
     setLeadMins(mins);
+    const stored = getStoredNotificationSettings();
+    const validLead: 5 | 10 | 15 = mins === 5 ? 5 : mins === 15 ? 15 : 10;
+    saveNotificationSettings({ ...stored, leadMinutes: validLead });
     if (!facultySession) return;
     setUpdatingLead(true);
     try {
@@ -289,6 +350,13 @@ export function FacultyWorkspaceView({
       });
       if (res.success && res.session) {
         setFacultySession(res.session);
+      }
+      if (facultyAlertsEnabled && facultySession.profile.teacherId !== null && facultySession.profile.teacherId !== undefined) {
+        subscribeToWebPush({
+          userType: "faculty",
+          teacherId: facultySession.profile.teacherId,
+          leadMinutes: validLead,
+        }).catch(() => {});
       }
     } catch {
       // Ignore
@@ -452,20 +520,28 @@ export function FacultyWorkspaceView({
           </div>
         </div>
 
-        {/* Pre-Class Notification Lead Time Settings */}
+        {/* Pre-Class Notification Lead Time & Faculty Alerts */}
         <div className="faculty-notification-pref">
           <div className="pref-label">
             <Bell size={14} />
-            <span>Pre-Class Reminder:</span>
+            <span>Pre-Class Alerts:</span>
           </div>
           <div className="pref-options">
+            <button
+              type="button"
+              className={`pref-btn ${facultyAlertsEnabled ? "active" : ""}`}
+              onClick={handleToggleFacultyAlerts}
+              title={facultyAlertsEnabled ? "Faculty alerts are active (click to turn off)" : "Click to enable faculty lecture reminders"}
+            >
+              {facultyAlertsEnabled ? "Alerts On" : "Enable Alerts"}
+            </button>
             <button
               type="button"
               className={`pref-btn ${leadMins === 5 ? "active" : ""}`}
               onClick={() => handleUpdateLeadTime(5)}
               disabled={updatingLead}
             >
-              5 Mins Before
+              5m
             </button>
             <button
               type="button"
@@ -473,9 +549,18 @@ export function FacultyWorkspaceView({
               onClick={() => handleUpdateLeadTime(10)}
               disabled={updatingLead}
             >
-              10 Mins Before
+              10m
+            </button>
+            <button
+              type="button"
+              className={`pref-btn ${leadMins === 15 ? "active" : ""}`}
+              onClick={() => handleUpdateLeadTime(15)}
+              disabled={updatingLead}
+            >
+              15m
             </button>
           </div>
+          <NotificationBellButton showLabel={false} />
         </div>
 
         {/* Prominent Quick Actions: Cancel Lecture & Arrange Makeup */}
