@@ -15709,8 +15709,29 @@ article.mini.makeup-class .mini-label > span:first-child {
 }
 
 /* ==========================================================================
-   Faculty Today & Days Agenda: Calm Academic Schedule Cards (No Pulsing/Pill Clutter)
+   Makeup Matrix Day Label Fix (Show Full on Desktop, Short on Mobile)
    ========================================================================== */
+.day-name-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .day-name-full {
+    display: none;
+  }
+  .day-name-short {
+    display: inline;
+  }
+}
+
+/* ==========================================================================
+   Faculty Today & Days Agenda: Match Cancel Class Clean Paper Style
+   ========================================================================== */
+.faculty-day-summary-card {
+  border-left: 3px solid var(--c-accent) !important;
+  background: var(--c-paper) !important;
+}
+
 .faculty-day-selector-bar,
 .agenda-day-filter-bar {
   background: var(--c-paper);
@@ -15732,7 +15753,7 @@ article.mini.makeup-class .mini-label > span:first-child {
 
 .day-pill.selected,
 .agenda-day-pill.active {
-  background: var(--c-brass-soft) !important;
+  background: var(--c-paper) !important;
   color: var(--c-accent) !important;
   border-color: var(--c-accent) !important;
   box-shadow: none !important;
@@ -15747,9 +15768,9 @@ article.mini.makeup-class .mini-label > span:first-child {
 }
 
 .live-status-chip {
-  background: var(--c-brass-soft) !important;
+  background: var(--c-canvas) !important;
   color: var(--c-accent) !important;
-  border: 1px solid color-mix(in srgb, var(--c-accent) 30%, var(--c-line)) !important;
+  border: 1px solid var(--c-line) !important;
   border-radius: var(--r-md) !important;
   font-weight: 600 !important;
   box-shadow: none !important;
@@ -15771,6 +15792,11 @@ article.mini.makeup-class .mini-label > span:first-child {
   transform: none !important;
 }
 
+.faculty-lecture-card::before,
+.teacher-class-card::before {
+  content: none !important;
+}
+
 .faculty-lecture-card:hover,
 .teacher-class-card:hover {
   border-color: var(--c-accent) !important;
@@ -15780,21 +15806,28 @@ article.mini.makeup-class .mini-label > span:first-child {
 
 .faculty-lecture-card.live-card,
 .teacher-class-card.live-card {
-  border-color: var(--c-accent) !important;
+  border-color: var(--c-line) !important;
   border-left: 3px solid var(--c-accent) !important;
-  background: color-mix(in srgb, var(--c-brass-soft) 35%, var(--c-paper)) !important;
+  background: var(--c-paper) !important;
+}
+
+.faculty-lecture-card.past-card {
+  background: var(--c-paper) !important;
+  opacity: 0.82;
 }
 
 .faculty-lecture-card.cancelled-card,
 .teacher-class-card.cancelled-card {
-  border-color: color-mix(in srgb, var(--c-danger) 35%, var(--c-line)) !important;
+  border-color: var(--c-line) !important;
   border-left: 3px solid var(--c-danger) !important;
   background: var(--c-paper) !important;
 }
 
 .faculty-lecture-card.makeup-card-highlight,
 .teacher-class-card.makeup-card-highlight {
+  border-color: var(--c-line) !important;
   border-left: 3px solid var(--c-amber) !important;
+  background: var(--c-paper) !important;
 }
 
 .teacher-day-group {
@@ -15835,14 +15868,15 @@ article.mini.makeup-class .mini-label > span:first-child {
 .lecture-status-badge.live,
 .agenda-pill.live,
 .today-pill {
-  background: var(--c-brass-soft) !important;
-  color: var(--c-accent) !important;
-  border: 1px solid color-mix(in srgb, var(--c-accent) 30%, var(--c-line)) !important;
+  background: var(--c-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--c-accent) !important;
 }
 
 .lecture-status-badge.upcoming,
 .lecture-status-badge.completed,
 .agenda-pill.regular,
+.lab-tag-pill,
 .day-count-badge,
 .day-hours-badge {
   background: var(--c-canvas) !important;
