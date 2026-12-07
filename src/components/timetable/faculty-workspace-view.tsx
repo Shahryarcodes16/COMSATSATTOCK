@@ -521,11 +521,9 @@ export function FacultyWorkspaceView({
       {/* Assigned HEC Competency Test & Lab Duties Card */}
       {hecAssignedSessions.length > 0 && (
         <section
-          className="campus-global-notice info"
+          className="campus-global-notice info faculty-hec-duty-banner"
           style={{
             borderRadius: "var(--r-md)",
-            background: "linear-gradient(135deg, color-mix(in srgb, #8b5cf6 16%, var(--c-paper)), var(--c-paper))",
-            border: "1.5px solid color-mix(in srgb, #8b5cf6 35%, transparent)",
             padding: "1rem 1.25rem",
             display: "flex",
             alignItems: "flex-start",
@@ -533,10 +531,10 @@ export function FacultyWorkspaceView({
             marginTop: "0.5rem",
           }}
         >
-          <Sparkles size={22} color="#8b5cf6" style={{ marginTop: 2, flexShrink: 0 }} aria-hidden />
+          <Sparkles size={22} color="var(--c-accent)" style={{ marginTop: 2, flexShrink: 0 }} aria-hidden />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-              <strong style={{ fontSize: "0.95rem", color: "#7c3aed" }}>
+              <strong style={{ fontSize: "0.95rem" }}>
                 Assigned HEC Competency Test &amp; Lab Duties ({hecAssignedSessions.length} Sessions)
               </strong>
               <span className="hec-type-chip type-test">Official Allocation</span>
@@ -584,7 +582,7 @@ export function FacultyWorkspaceView({
       {bookingSuccessNotice && (
         <div className="booking-success-banner">
           <div className="success-banner-content">
-            <CheckCircle2 size={20} color="#10b981" />
+            <CheckCircle2 size={20} color="var(--c-accent)" />
             <span>{bookingSuccessNotice}</span>
           </div>
           <button
@@ -592,7 +590,7 @@ export function FacultyWorkspaceView({
             className="btn secondary sm tap"
             onClick={() => setBookingSuccessNotice(null)}
           >
-            ✕ Dismiss
+            Dismiss
           </button>
         </div>
       )}
@@ -1316,7 +1314,7 @@ export function FacultyWorkspaceView({
             <div className="active-makeups-banner stack">
               <div className="active-makeups-head">
                 <div className="active-makeups-title">
-                  <Sparkles size={18} color="#10b981" />
+                  <Sparkles size={18} color="var(--c-accent)" />
                   <strong>Your Arranged Makeup Classes ({teacherMakeupClasses.length})</strong>
                 </div>
                 <span className="active-makeups-note">
@@ -1936,11 +1934,11 @@ export function FacultyWorkspaceView({
           <div className="faculty-day-summary-card cancel-hero-summary-card">
             <div>
               <h3 className="cancel-header-title">
-                <XCircle size={20} color="#e11d48" />
-                <span>Cancel a Lecture & Alert Students</span>
+                <XCircle size={20} color="var(--c-danger)" />
+                <span>Cancel a Lecture</span>
               </h3>
               <p className="quiet">
-                Cancel any lecture to broadcast an instant cancellation notice to all students of that batch, free up the venue across campus, and log it to your makeup debt ledger.
+                Cancel a scheduled lecture to notify students of that batch, free the room, and record it in your makeup ledger.
               </p>
             </div>
             <button
@@ -1968,7 +1966,7 @@ export function FacultyWorkspaceView({
             <div className="active-makeups-banner stack cancel-active-banner">
               <div className="active-makeups-head">
                 <div className="active-makeups-title">
-                  <XCircle size={18} color="#e11d48" />
+                  <XCircle size={18} color="var(--c-danger)" />
                   <strong className="cancelled-head-strong">Your Cancelled Lectures ({teacherCancelledClasses.length})</strong>
                 </div>
                 <span className="active-makeups-note">
