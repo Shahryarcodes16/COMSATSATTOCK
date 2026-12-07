@@ -15707,3 +15707,165 @@ article.mini.makeup-class .mini-label > span:first-child {
     padding: 1rem !important;
   }
 }
+
+/* ==========================================================================
+   Faculty Today & Days Agenda: Calm Academic Schedule Cards (No Pulsing/Pill Clutter)
+   ========================================================================== */
+.faculty-day-selector-bar,
+.agenda-day-filter-bar {
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: 0.75rem 1rem;
+  box-shadow: none;
+}
+
+.day-pill,
+.agenda-day-pill {
+  border-radius: var(--r-md) !important;
+  background: var(--c-canvas) !important;
+  border: 1px solid var(--c-line) !important;
+  color: var(--c-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.day-pill.selected,
+.agenda-day-pill.active {
+  background: var(--c-brass-soft) !important;
+  color: var(--c-accent) !important;
+  border-color: var(--c-accent) !important;
+  box-shadow: none !important;
+}
+
+.today-dot,
+.today-badge-dot,
+.live-pulse-dot,
+.live-dot,
+.status-dot-pulse {
+  display: none !important;
+}
+
+.live-status-chip {
+  background: var(--c-brass-soft) !important;
+  color: var(--c-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 30%, var(--c-line)) !important;
+  border-radius: var(--r-md) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.faculty-today-cards-grid,
+.classes-cards-grid {
+  gap: 0.85rem !important;
+}
+
+.faculty-lecture-card,
+.teacher-class-card {
+  background: var(--c-paper) !important;
+  border: 1px solid var(--c-line) !important;
+  border-left-width: 1px !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 1rem !important;
+  transform: none !important;
+}
+
+.faculty-lecture-card:hover,
+.teacher-class-card:hover {
+  border-color: var(--c-accent) !important;
+  transform: none !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.faculty-lecture-card.live-card,
+.teacher-class-card.live-card {
+  border-color: var(--c-accent) !important;
+  border-left: 3px solid var(--c-accent) !important;
+  background: color-mix(in srgb, var(--c-brass-soft) 35%, var(--c-paper)) !important;
+}
+
+.faculty-lecture-card.cancelled-card,
+.teacher-class-card.cancelled-card {
+  border-color: color-mix(in srgb, var(--c-danger) 35%, var(--c-line)) !important;
+  border-left: 3px solid var(--c-danger) !important;
+  background: var(--c-paper) !important;
+}
+
+.faculty-lecture-card.makeup-card-highlight,
+.teacher-class-card.makeup-card-highlight {
+  border-left: 3px solid var(--c-amber) !important;
+}
+
+.teacher-day-group {
+  background: var(--c-paper) !important;
+  border: 1px solid var(--c-line) !important;
+  border-radius: var(--r-lg) !important;
+  padding: 1.15rem !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.teacher-day-header {
+  border-bottom: 1px solid var(--c-line) !important;
+  padding-bottom: 0.75rem !important;
+  margin-bottom: 0.9rem !important;
+}
+
+.lecture-time-badge,
+.class-time-badge {
+  background: var(--c-canvas) !important;
+  color: var(--c-ink) !important;
+  border: 1px solid var(--c-line) !important;
+  border-radius: var(--r-md) !important;
+  font-weight: 600 !important;
+}
+
+.lecture-status-badge,
+.agenda-pill,
+.lab-tag-pill,
+.today-pill,
+.day-count-badge,
+.day-hours-badge {
+  border-radius: var(--r-md) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.lecture-status-badge.live,
+.agenda-pill.live,
+.today-pill {
+  background: var(--c-brass-soft) !important;
+  color: var(--c-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 30%, var(--c-line)) !important;
+}
+
+.lecture-status-badge.upcoming,
+.lecture-status-badge.completed,
+.agenda-pill.regular,
+.day-count-badge,
+.day-hours-badge {
+  background: var(--c-canvas) !important;
+  color: var(--c-muted) !important;
+  border: 1px solid var(--c-line) !important;
+}
+
+.lecture-status-badge.makeup-pill,
+.agenda-pill.makeup {
+  background: var(--c-amber-soft) !important;
+  color: var(--c-amber) !important;
+  border: 1px solid color-mix(in srgb, var(--c-amber) 30%, var(--c-line)) !important;
+}
+
+.class-meta-pill {
+  border-radius: var(--r-md) !important;
+  background: var(--c-canvas) !important;
+  border: 1px solid var(--c-line) !important;
+  color: var(--c-ink) !important;
+  font-weight: 600 !important;
+}
+
+.class-meta-pill:hover {
+  border-color: var(--c-accent) !important;
+  color: var(--c-accent) !important;
+}

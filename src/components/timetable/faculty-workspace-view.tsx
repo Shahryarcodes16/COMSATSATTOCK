@@ -724,7 +724,7 @@ export function FacultyWorkspaceView({
               </h3>
               <p className="quiet">
                 {todayDayClasses.length === 0
-                  ? `No lectures listed for ${DAYS[selectedDay]}. Enjoy your preparation time!`
+                  ? `No lectures scheduled for ${DAYS[selectedDay]}.`
                   : `${todayDayClasses.length} lecture${todayDayClasses.length === 1 ? "" : "s"} scheduled for ${DAYS[selectedDay]} (${todayDayClasses.length * 2} Credit Hours).`}
               </p>
             </div>
@@ -790,7 +790,7 @@ export function FacultyWorkspaceView({
                       <div className="lecture-status-group">
                         {cancellation && (
                           <span className="lecture-status-badge cancelled">
-                            CANCELLED TODAY
+                            Cancelled
                           </span>
                         )}
                         {c.isHecTest && (
@@ -807,13 +807,12 @@ export function FacultyWorkspaceView({
                         )}
                         {isLive && !cancellation && (
                           <span className="lecture-status-badge live">
-                            <span className="live-dot" />
-                            LIVE NOW
+                            In Session
                           </span>
                         )}
                         {isUpcoming && !cancellation && (
                           <span className="lecture-status-badge upcoming">
-                            Upcoming Next
+                            Upcoming
                           </span>
                         )}
                         {isPast && !cancellation && (
@@ -1092,8 +1091,8 @@ export function FacultyWorkspaceView({
                               </div>
                               <div className="class-status-pills">
                                 {cancellation && (
-                                  <span className="agenda-pill" style={{ background: "var(--crimson, #e11d48)", color: "#fff", fontWeight: 700 }}>
-                                    CANCELLED
+                                  <span className="agenda-pill" style={{ background: "var(--c-danger)", color: "#fff", fontWeight: 700 }}>
+                                    Cancelled
                                   </span>
                                 )}
                                 {isLive && !cancellation && (
